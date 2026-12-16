@@ -13,7 +13,7 @@ Plan: [docs/PLAN.md](docs/PLAN.md) · Decisions: [DECISIONS.md](DECISIONS.md) ·
 | Stage | Status |
 |-------|--------|
 | 1. Skeleton | done |
-| 2. Video library | pending |
+| 2. Video library | done |
 | 3. Schedule + alarms | pending |
 | 4. WhatsApp flow | pending |
 | 5. Instagram flow | pending |

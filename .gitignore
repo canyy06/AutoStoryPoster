@@ -25,3 +25,6 @@ keystore.properties
 
 # Agent scratch
 .superpowers/
+
+# Local Claude Code settings
+.claude/

@@ -9,4 +9,25 @@
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
     <string name="permissions_title">Permissions</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="rename">Rename</string>
+    <string name="more_options">More options</string>
+
+    <!-- Video library -->
+    <string name="library_title">Video library</string>
+    <string name="add_videos">Add videos</string>
+    <string name="library_empty">No videos yet. Tap \"Add videos\" and pick the videos you share every day. They are copied into the app, so deleting them from the gallery is fine.</string>
+    <string name="copying_progress">Copying video %1$d of %2$d…</string>
+    <plurals name="import_done">
+        <item quantity="one">%d video added</item>
+        <item quantity="other">%d videos added</item>
+    </plurals>
+    <string name="import_partial">%1$d added, %2$d could not be copied (not enough space or unreadable file)</string>
+    <string name="long_video_warning">Longer than 60 s: WhatsApp may split it or ask you to trim it.</string>
+    <string name="delete_video_title">Delete video?</string>
+    <string name="delete_video_text">\"%1$s\" will be deleted from the app and removed from the plan.</string>
 </resources>

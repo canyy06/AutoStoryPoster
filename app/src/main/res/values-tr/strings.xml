@@ -7,4 +7,25 @@
     <string name="nav_history">Geçmiş</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="permissions_title">İzinler</string>
+
+    <!-- Common -->
+    <string name="save">Kaydet</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="delete">Sil</string>
+    <string name="rename">Yeniden adlandır</string>
+    <string name="more_options">Diğer seçenekler</string>
+
+    <!-- Video library -->
+    <string name="library_title">Video kütüphanesi</string>
+    <string name="add_videos">Video ekle</string>
+    <string name="library_empty">Henüz video yok. \"Video ekle\"ye dokun ve her gün paylaştığın videoları seç. Videolar uygulamanın içine kopyalanır, galeriden silsen de sorun olmaz.</string>
+    <string name="copying_progress">Video kopyalanıyor: %1$d / %2$d…</string>
+    <plurals name="import_done">
+        <item quantity="one">%d video eklendi</item>
+        <item quantity="other">%d video eklendi</item>
+    </plurals>
+    <string name="import_partial">%1$d video eklendi, %2$d video kopyalanamadı (yer yok veya dosya okunamadı)</string>
+    <string name="long_video_warning">60 saniyeden uzun: WhatsApp bu videoyu bölebilir veya kırpmanı isteyebilir.</string>
+    <string name="delete_video_title">Video silinsin mi?</string>
+    <string name="delete_video_text">\"%1$s\" uygulamadan silinecek ve plandan çıkarılacak.</string>
 </resources>
