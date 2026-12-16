@@ -17,7 +17,7 @@ Plan: [docs/PLAN.md](docs/PLAN.md) · Decisions: [DECISIONS.md](DECISIONS.md) ·
 | 3. Schedule + alarms | done |
 | 4. WhatsApp flow | done |
 | 5. Instagram flow | done |
-| 6. Graph API skeleton | pending |
+| 6. Graph API skeleton | done |
 | 7. Polish + README | pending |
 
 ## Known issues

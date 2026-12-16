@@ -58,7 +58,7 @@ class SettingsViewModel(private val repo: SettingsRepository) : ViewModel() {
 }
 
 @Composable
-fun SettingsScreen(onOpenPermissions: () -> Unit, extraSections: @Composable () -> Unit = {}) {
+fun SettingsScreen(onOpenPermissions: () -> Unit) {
     val vm = appViewModel { SettingsViewModel(it.settings) }
     val s by vm.settings.collectAsStateWithLifecycle()
     val settings = s ?: return
@@ -117,7 +117,7 @@ fun SettingsScreen(onOpenPermissions: () -> Unit, extraSections: @Composable () 
                 modifier = Modifier.fillMaxWidth(),
                 supportingText = { Text(stringResource(R.string.facebook_app_id_hint)) },
             )
-            extraSections()
+            InstagramApiSection(settings)
         }
 
         SettingsCard(stringResource(R.string.test_mode)) {

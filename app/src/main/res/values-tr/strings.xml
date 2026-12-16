@@ -111,4 +111,19 @@
     <string name="instagram_settings">Instagram</string>
     <string name="facebook_app_id">Facebook App ID</string>
     <string name="facebook_app_id_hint">Instagram\'ın "Hikayene ekle" ekranı için gerekli. developers.facebook.com adresinde ücretsiz bir uygulama oluşturup App ID\'sini buraya yapıştır. Boş bırakılırsa normal paylaşım ekranı kullanılır ve "Hikaye" seçilir.</string>
+
+    <string name="instagram_method">Instagram\'a nasıl paylaşılsın</string>
+    <string name="instagram_method_phone">Telefon üzerinden (önerilen)</string>
+    <string name="instagram_method_phone_desc">Instagram\'ı açar ve senin yerine "Hikayen"e dokunur.</string>
+    <string name="instagram_method_api">Instagram API</string>
+    <string name="instagram_method_api_desc">Arka planda paylaşır, telefon kilitliyken bile.</string>
+    <string name="instagram_method_api_disconnected">Henüz bağlı değil. Aşağıdaki "Bağlan" düğmesine dokun.</string>
+    <string name="instagram_api_connect">Instagram API\'ye bağlan</string>
+    <string name="instagram_api_user_id">Instagram Business hesap ID\'si</string>
+    <string name="instagram_api_token">Uzun ömürlü erişim token\'ı</string>
+    <string name="instagram_api_test">Bağlantıyı test et</string>
+    <string name="instagram_api_testing">Test ediliyor…</string>
+    <string name="instagram_api_ok">Bağlandı: %1$s</string>
+    <string name="instagram_api_error">Bağlantı başarısız: %1$s</string>
+    <string name="instagram_api_note">Token sadece bu telefonda şifreli saklanır. API ile paylaşım için videoların yükleneceği bir yer de gerekir; bu sürümde henüz yok. O zamana kadar Instagram paylaşımları "elle paylaşım gerekiyor" der.</string>
 </resources>

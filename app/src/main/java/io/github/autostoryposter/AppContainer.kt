@@ -6,6 +6,8 @@ import io.github.autostoryposter.data.ScheduleRepository
 import io.github.autostoryposter.data.VideoRepository
 import io.github.autostoryposter.data.db.AppDatabase
 import io.github.autostoryposter.data.settings.SettingsRepository
+import io.github.autostoryposter.graph.GraphApiClient
+import io.github.autostoryposter.graph.SecureStore
 import io.github.autostoryposter.scheduling.AlarmScheduler
 
 /** Manual dependency container; one instance per process, owned by [AutoStoryApp]. */
@@ -17,6 +19,8 @@ class AppContainer(context: Context) {
     val schedules: ScheduleRepository by lazy {
         ScheduleRepository(db.scheduleDao()) { InstalledApps.isInstalled(appContext, it) }
     }
+    val secureStore: SecureStore by lazy { SecureStore(appContext) }
+    val graphApi: GraphApiClient by lazy { GraphApiClient() }
     val alarmScheduler: AlarmScheduler by lazy {
         AlarmScheduler(appContext, schedules, settings, db.runLogDao())
     }

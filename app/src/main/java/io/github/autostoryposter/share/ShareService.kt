@@ -16,10 +16,12 @@ import io.github.autostoryposter.AutoStoryApp
 import io.github.autostoryposter.MainActivity
 import io.github.autostoryposter.R
 import io.github.autostoryposter.container
+import io.github.autostoryposter.data.model.InstagramMethod
 import io.github.autostoryposter.data.model.RunResult
 import io.github.autostoryposter.data.model.ShareMode
 import io.github.autostoryposter.data.model.Target
 import io.github.autostoryposter.data.settings.AppSettings
+import io.github.autostoryposter.graph.InstagramGraphApiPublisher
 import io.github.autostoryposter.ui.targetShortLabelRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -101,7 +103,12 @@ class ShareService : Service() {
         return mapOf(
             Target.WHATSAPP_BUSINESS to WhatsAppStatusPublisher(this, Target.WHATSAPP_BUSINESS, uris, debugDir),
             Target.WHATSAPP to WhatsAppStatusPublisher(this, Target.WHATSAPP, uris, debugDir),
-            Target.INSTAGRAM to InstagramIntentPublisher(this, uris, settings.facebookAppId.trim(), debugDir),
+            Target.INSTAGRAM to
+                if (settings.instagramMethod == InstagramMethod.GRAPH_API && settings.graphConnected) {
+                    InstagramGraphApiPublisher(mediaHost = null) // no MediaHost chosen yet (see README)
+                } else {
+                    InstagramIntentPublisher(this, uris, settings.facebookAppId.trim(), debugDir)
+                },
         )
     }
 

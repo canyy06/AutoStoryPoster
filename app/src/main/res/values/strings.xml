@@ -113,4 +113,19 @@
     <string name="instagram_settings">Instagram</string>
     <string name="facebook_app_id">Facebook App ID</string>
     <string name="facebook_app_id_hint">Needed for Instagram\'s "Add to your story" screen. Create a free app at developers.facebook.com and copy its App ID. Without it the app uses the normal share screen and picks "Story".</string>
+
+    <string name="instagram_method">How to post to Instagram</string>
+    <string name="instagram_method_phone">Through the phone (recommended)</string>
+    <string name="instagram_method_phone_desc">Opens Instagram and taps "Your story" for you.</string>
+    <string name="instagram_method_api">Instagram API</string>
+    <string name="instagram_method_api_desc">Posts in the background, even when the phone is locked.</string>
+    <string name="instagram_method_api_disconnected">Not connected yet. Tap "Connect" below.</string>
+    <string name="instagram_api_connect">Connect Instagram API</string>
+    <string name="instagram_api_user_id">Instagram Business account ID</string>
+    <string name="instagram_api_token">Long-lived access token</string>
+    <string name="instagram_api_test">Test connection</string>
+    <string name="instagram_api_testing">Testing…</string>
+    <string name="instagram_api_ok">Connected to %1$s</string>
+    <string name="instagram_api_error">Connection failed: %1$s</string>
+    <string name="instagram_api_note">The token is stored encrypted on this phone only. Posting through the API also needs a place to upload the videos, which is not set up in this version: until then Instagram runs will say "needs manual sharing".</string>
 </resources>
