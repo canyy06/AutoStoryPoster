@@ -7,7 +7,8 @@ sealed interface Step {
     /**
      * Click the first node matching [selectors]. While it is missing, nodes matching [via]
      * (e.g. "Next") may be clicked up to twice to reach it. [isSend] marks the click that
-     * publishes: in test mode the run stops right before it.
+     * publishes: in test mode the run stops right before it. [settleMs] is how long to wait
+     * after this click before looking at the screen again (slow transitions need more).
      */
     data class Click(
         val selectors: List<String>,
@@ -15,10 +16,19 @@ sealed interface Step {
         val optional: Boolean = false,
         val isSend: Boolean = false,
         val via: List<String> = emptyList(),
+        val settleMs: Long = AutomationEngine.SETTLE_MS,
     ) : Step
 
-    /** Succeeds once [selectors] are no longer on screen (e.g. the editor closed after sending). */
-    data class WaitGone(val selectors: List<String>, val timeoutMs: Long) : Step
+    /**
+     * Succeeds once [selectors] are no longer on screen (e.g. the editor closed after sending).
+     * If they are still there after [timeoutMs], the run ends with [onTimeout]: SUCCESS means
+     * "probably posted" (the label may legitimately stay visible), NEEDS_MANUAL means "not sent".
+     */
+    data class WaitGone(
+        val selectors: List<String>,
+        val timeoutMs: Long,
+        val onTimeout: RunResult = RunResult.SUCCESS,
+    ) : Step
 }
 
 data class AutomationScript(val packageName: String, val steps: List<Step>)
@@ -43,14 +53,14 @@ class AutomationEngine(
     var stepIndex = 0
         private set
     private var stepStartMs = startMs
-    private var lastClickMs: Long? = null
+    private var settleUntilMs: Long = Long.MIN_VALUE
     private var viaClicks = 0
 
     fun tick(root: NodeView?, nowMs: Long): EngineAction {
         if (nowMs - startMs > totalTimeoutMs) {
             return EngineAction.Done(PublishResult(RunResult.NEEDS_MANUAL, "timeout after ${totalTimeoutMs / 1000}s"))
         }
-        lastClickMs?.let { if (nowMs - it < SETTLE_MS) return EngineAction.Wait }
+        if (nowMs < settleUntilMs) return EngineAction.Wait
         if (stepIndex >= script.steps.size) return EngineAction.Done(PublishResult(RunResult.SUCCESS))
 
         return when (val step = script.steps[stepIndex]) {
@@ -59,7 +69,10 @@ class AutomationEngine(
                 val present = root?.let { NodeMatcher.find(it, step.selectors) } != null
                 when {
                     !present -> EngineAction.Done(PublishResult(RunResult.SUCCESS))
-                    nowMs - stepStartMs > step.timeoutMs -> EngineAction.Done(PublishResult(RunResult.SUCCESS, UNVERIFIED))
+                    nowMs - stepStartMs > step.timeoutMs -> EngineAction.Done(
+                        if (step.onTimeout == RunResult.SUCCESS) PublishResult(RunResult.SUCCESS, UNVERIFIED)
+                        else PublishResult(step.onTimeout, "still on the send screen")
+                    )
                     else -> EngineAction.Wait
                 }
             }
@@ -73,13 +86,13 @@ class AutomationEngine(
                 return EngineAction.Done(PublishResult(RunResult.SKIPPED_TEST, "test mode: stopped before the final tap"))
             }
             advance(nowMs)
-            lastClickMs = nowMs
+            settleUntilMs = nowMs + step.settleMs
             return EngineAction.Click(node)
         }
         if (root != null && step.via.isNotEmpty() && viaClicks < MAX_VIA_CLICKS) {
             NodeMatcher.find(root, step.via)?.let { via ->
                 viaClicks++
-                lastClickMs = nowMs
+                settleUntilMs = nowMs + SETTLE_MS
                 return EngineAction.Click(via)
             }
         }

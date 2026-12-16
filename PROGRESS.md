@@ -20,7 +20,7 @@ Plan: [docs/PLAN.md](docs/PLAN.md) · Decisions: [DECISIONS.md](DECISIONS.md) ·
 | 6. Graph API skeleton | done |
 | 7. Polish + README | done |
 
-All 82 unit tests pass; `assembleDebug` builds `app/build/outputs/apk/debug/app-debug.apk`.
+All 85 unit tests pass, lint reports no errors; `assembleDebug` builds `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Remaining / not done
 
@@ -33,7 +33,7 @@ All 82 unit tests pass; `assembleDebug` builds `app/build/outputs/apk/debug/app-
 
 - Selectors (`automation/Selectors.kt`) are best guesses for current WhatsApp/Instagram TR+EN UIs. If a run says "needs manual sharing", follow README → "Updating the selectors".
 - Instagram success is usually logged as "probably posted (could not verify)": after posting, the feed still shows a "Your story" label, so the app cannot see the editor close for sure.
-- WhatsApp: if no media editor appears after the first Send, the optional second Send waits 6 s before finishing (harmless delay).
+- WhatsApp: after the first Send the app waits 3 s for the media editor. If the editor opens slower than that, the editor's Send may be missed; the run then says "needs manual sharing" (never a false ✅). If no editor appears at all, the run waits up to 10 s before finishing.
 - If notification permission is off, "With notification" mode cannot tell you it is time to share (Home shows the red warning card).
 - The Instagram "Add to story" intent is started from a service, not an Activity; if Instagram refuses that on some versions, leave the Facebook App ID empty to use the plain-share fallback.
 - Graph API version is pinned to `v23.0` (`GraphApiClient.BASE_URL`).

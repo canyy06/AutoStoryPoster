@@ -58,10 +58,13 @@ class WhatsAppStatusPublisher(
             packageName = packageName,
             steps = listOf(
                 Step.Click(Selectors.WA_MY_STATUS, timeoutMs = 20_000),
-                Step.Click(Selectors.WA_SEND, timeoutMs = 15_000, isSend = true),
-                // Some versions show a media editor with a second send button.
-                Step.Click(Selectors.WA_SEND, timeoutMs = 6_000, optional = true, isSend = true),
-                Step.WaitGone(Selectors.WA_SEND, timeoutMs = 8_000),
+                // The media editor can take a moment to open: wait longer before looking again,
+                // so the second step does not hit the picker's send button a second time.
+                Step.Click(Selectors.WA_SEND, timeoutMs = 15_000, isSend = true, settleMs = 3_000),
+                // Usually a media editor with a second send button follows.
+                Step.Click(Selectors.WA_SEND, timeoutMs = 10_000, optional = true, isSend = true, settleMs = 2_000),
+                // A send button still on screen afterwards means it was not sent.
+                Step.WaitGone(Selectors.WA_SEND, timeoutMs = 8_000, onTimeout = RunResult.NEEDS_MANUAL),
             ),
         )
     }

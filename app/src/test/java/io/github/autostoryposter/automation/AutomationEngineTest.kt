@@ -98,6 +98,33 @@ class AutomationEngineTest {
     }
 
     @Test
+    fun waitGoneTimeout_withManualOutcome_needsManual() {
+        val script = AutomationScript(
+            "p",
+            listOf(Click(listOf("A"), 5_000), WaitGone(listOf("A"), 8_000, onTimeout = RunResult.NEEDS_MANUAL)),
+        )
+        val r = run(AutomationEngine(script, testMode = false, startMs = 0)) { screen(button("A")) }
+        assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
+    }
+
+    @Test
+    fun customSettle_waitsLongerAfterClick() {
+        val script = AutomationScript("p", listOf(Click(listOf("A"), 5_000, settleMs = 3_000), Click(listOf("B"), 5_000)))
+        val e = AutomationEngine(script, testMode = false, startMs = 0)
+        val both = screen(button("A"), button("B"))
+        assertTrue(e.tick(both, 0) is EngineAction.Click)
+        assertSame(EngineAction.Wait, e.tick(both, 2_000))
+        assertTrue(e.tick(both, 3_000) is EngineAction.Click)
+    }
+
+    @Test
+    fun whatsAppScript_stillOnSendScreen_needsManual() {
+        val script = io.github.autostoryposter.share.WhatsAppStatusPublisher.script("com.whatsapp.w4b")
+        val r = run(AutomationEngine(script, testMode = false, startMs = 0)) { picker }
+        assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
+    }
+
+    @Test
     fun noRoot_waits() {
         assertSame(EngineAction.Wait, AutomationEngine(waScript, testMode = false, startMs = 0).tick(null, 0))
     }

@@ -46,6 +46,8 @@ class MainActivity : ComponentActivity() {
     /** The "stories are ready" notification opens us with ACTION_RUN: run the flow now, user present. */
     private fun handleRunIntent(intent: Intent?) {
         if (intent?.action != ACTION_RUN) return
+        // Reopening from Recents redelivers the old intent: never start a run from that.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         val id = intent.getLongExtra(EXTRA_RUN_SCHEDULE_ID, -1L)
         intent.action = null // do not re-run on configuration change / recents
         if (id > 0) {
