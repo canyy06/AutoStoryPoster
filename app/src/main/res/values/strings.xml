@@ -61,4 +61,51 @@
     <string name="notification_title_business">AutoStoryPoster · %1$s</string>
     <string name="notification_running">Sharing your stories…</string>
     <string name="notification_ready">Time to share! Your stories are ready. Tap to share them now.</string>
+
+    <!-- Short target names for summaries -->
+    <string name="target_short_whatsapp_business">WhatsApp Business</string>
+    <string name="target_short_whatsapp">WhatsApp</string>
+    <string name="target_short_instagram">Instagram</string>
+
+    <!-- Results -->
+    <string name="result_success">Shared</string>
+    <string name="result_manual">Needs manual sharing</string>
+    <string name="result_failed">Error</string>
+    <string name="result_test">Test finished (nothing was posted)</string>
+    <string name="result_missed">Missed (phone was off)</string>
+    <string name="outcome_success">✅</string>
+    <string name="outcome_manual">⚠️ needs manual sharing</string>
+    <string name="outcome_failed">❌ error</string>
+    <string name="outcome_test">🧪 test OK, reached the last step</string>
+    <string name="outcome_missed">⏭️ missed</string>
+    <string name="summary_manual_hint">WhatsApp or Instagram may have changed their look. Please share by hand today.</string>
+    <plurals name="video_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d videos</item>
+    </plurals>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_subtitle">Every run of the last 60 days.</string>
+    <string name="history_empty">Nothing shared yet.</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility_label">AutoStoryPoster automatic sharing</string>
+    <string name="accessibility_description">Taps "My status", "Send" and "Your story" for you, only while AutoStoryPoster is sharing your own videos. It never acts while you use WhatsApp or Instagram yourself and reads no messages.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="permissions_open">Permissions and setup</string>
+    <string name="business_name">Business name (optional)</string>
+    <string name="business_name_hint">Shown only inside the app and in notifications.</string>
+    <string name="share_mode">Sharing mode</string>
+    <string name="share_mode_notify">With notification (recommended)</string>
+    <string name="share_mode_notify_desc">At the planned time you get a notification. Tap it and the sharing runs by itself.</string>
+    <string name="share_mode_auto">Fully automatic</string>
+    <string name="share_mode_auto_desc">At the planned time the screen turns on and sharing runs by itself. If the phone is locked, you get a notification instead.</string>
+    <string name="test_mode">Test mode</string>
+    <string name="test_mode_desc">Goes through every step but stops right before the final "Send"/"Share" tap. Nothing is posted. Use it for the first setup.</string>
+    <string name="developer_options">Developer options</string>
+    <string name="dump_tree_desc">Save screen tree: writes what the automation sees at each step to the app\'s debug folder. Helps update the button names when WhatsApp or Instagram change.</string>
+    <string name="version_label">Version %1$s</string>
 </resources>

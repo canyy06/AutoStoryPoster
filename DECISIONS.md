@@ -15,3 +15,9 @@ Choices made where the spec (`AutoStoryPoster_Prompt.md`) left room, or where a 
 | 9 | 3 | A slot is "claimed" in DataStore (`lastHandledSlot`) before it runs. | Alarm delivery, boot reconcile and app-start reconcile can race; claiming guarantees a slot never runs twice, also when the clock goes backwards. |
 | 10 | 3 | Pausing the plan = `Schedule.enabled = false` (no separate global flag). | Keeps one source of truth; the model already has `enabled`. |
 | 11 | 3 | Default plan: 10:00, every day, targets = those of WhatsApp Business / WhatsApp / Instagram that are installed. | Spec default time 10:00; pre-selecting only installed apps avoids failures. |
+| 12 | 4 | "Probably posted" is logged as `SUCCESS` with the message "probably posted (could not verify)". | Spec §5.3 asks for a "probably successful" log but the result enum has no such value; the message keeps the distinction visible in History. |
+| 13 | 4 | In test mode the run stops at the **first** send-type tap (after "My status" is selected). | WhatsApp may or may not show a media editor after the first "Send"; stopping before any send tap guarantees nothing is posted. |
+| 14 | 4 | If the accessibility service is off, publishers return `NEEDS_MANUAL` without opening WhatsApp/Instagram. | Opening the app without automation would leave the user on a half-finished screen; the summary notification tells them to share by hand. |
+| 15 | 4 | Technical detail in history (`message`, e.g. "button not found: Durumum") is English and not translated. | It is diagnostic text for updating `Selectors.kt`; the translated result label is shown above it. |
+| 16 | 4 | Developer option "Save screen tree" is hidden until the version line in Settings is tapped 5 times. | Spec asks for a hidden option. |
+| 17 | 4 | After a run the app is brought back to the front and a single summary notification is shown. | Spec §5.2.4 / §5.4. |

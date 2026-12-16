@@ -59,4 +59,51 @@
     <string name="notification_title_business">AutoStoryPoster · %1$s</string>
     <string name="notification_running">Hikayeler paylaşılıyor…</string>
     <string name="notification_ready">Paylaşım zamanı geldi! Hikayeler hazır, paylaşmak için dokun.</string>
+
+    <!-- Short target names for summaries -->
+    <string name="target_short_whatsapp_business">WhatsApp Business</string>
+    <string name="target_short_whatsapp">WhatsApp</string>
+    <string name="target_short_instagram">Instagram</string>
+
+    <!-- Results -->
+    <string name="result_success">Paylaşıldı</string>
+    <string name="result_manual">Elle paylaşım gerekiyor</string>
+    <string name="result_failed">Hata</string>
+    <string name="result_test">Test tamamlandı (hiçbir şey paylaşılmadı)</string>
+    <string name="result_missed">Kaçırıldı (telefon kapalıydı)</string>
+    <string name="outcome_success">✅</string>
+    <string name="outcome_manual">⚠️ elle paylaşım gerekiyor</string>
+    <string name="outcome_failed">❌ hata</string>
+    <string name="outcome_test">🧪 test tamam, son adıma gelindi</string>
+    <string name="outcome_missed">⏭️ kaçırıldı</string>
+    <string name="summary_manual_hint">WhatsApp\'ın veya Instagram\'ın görünümü değişmiş olabilir, bugün elle paylaş.</string>
+    <plurals name="video_count">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+
+    <!-- History -->
+    <string name="history_title">Geçmiş</string>
+    <string name="history_subtitle">Son 60 günün tüm paylaşımları.</string>
+    <string name="history_empty">Henüz paylaşım yapılmadı.</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility_label">AutoStoryPoster otomatik paylaşım</string>
+    <string name="accessibility_description">Sadece AutoStoryPoster kendi videolarını paylaşırken senin yerine "Durumum", "Gönder" ve "Hikayen" düğmelerine dokunur. Sen WhatsApp\'ı veya Instagram\'ı kullanırken hiçbir şeye dokunmaz, mesajlarını okumaz.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="permissions_open">İzinler ve kurulum</string>
+    <string name="business_name">İşletme adı (isteğe bağlı)</string>
+    <string name="business_name_hint">Sadece uygulamanın içinde ve bildirimlerde görünür.</string>
+    <string name="share_mode">Paylaşım modu</string>
+    <string name="share_mode_notify">Bildirimli (önerilen)</string>
+    <string name="share_mode_notify_desc">Plan saatinde bildirim gelir. Bildirime dokununca paylaşım kendiliğinden yapılır.</string>
+    <string name="share_mode_auto">Tam otomatik</string>
+    <string name="share_mode_auto_desc">Plan saatinde ekran açılır ve paylaşım kendiliğinden yapılır. Telefon kilitliyse onun yerine bildirim gelir.</string>
+    <string name="test_mode">Test modu</string>
+    <string name="test_mode_desc">Bütün adımları yapar ama en son "Gönder"/"Paylaş" dokunuşundan hemen önce durur. Hiçbir şey paylaşılmaz. İlk kurulumda kullan.</string>
+    <string name="developer_options">Geliştirici seçenekleri</string>
+    <string name="dump_tree_desc">Ekran ağacını kaydet: otomasyonun her adımda gördüklerini uygulamanın debug klasörüne yazar. WhatsApp veya Instagram değişince düğme adlarını güncellemeye yarar.</string>
+    <string name="version_label">Sürüm %1$s</string>
 </resources>
