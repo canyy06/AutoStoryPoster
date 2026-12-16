@@ -101,6 +101,7 @@ class ShareService : Service() {
         return mapOf(
             Target.WHATSAPP_BUSINESS to WhatsAppStatusPublisher(this, Target.WHATSAPP_BUSINESS, uris, debugDir),
             Target.WHATSAPP to WhatsAppStatusPublisher(this, Target.WHATSAPP, uris, debugDir),
+            Target.INSTAGRAM to InstagramIntentPublisher(this, uris, settings.facebookAppId.trim(), debugDir),
         )
     }
 

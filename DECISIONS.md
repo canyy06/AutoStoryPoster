@@ -21,3 +21,6 @@ Choices made where the spec (`AutoStoryPoster_Prompt.md`) left room, or where a 
 | 15 | 4 | Technical detail in history (`message`, e.g. "button not found: Durumum") is English and not translated. | It is diagnostic text for updating `Selectors.kt`; the translated result label is shown above it. |
 | 16 | 4 | Developer option "Save screen tree" is hidden until the version line in Settings is tapped 5 times. | Spec asks for a hidden option. |
 | 17 | 4 | After a run the app is brought back to the front and a single summary notification is shown. | Spec §5.2.4 / §5.4. |
+| 18 | 5 | Instagram script has no "Share" confirmation step after "Your story"; success is verified by waiting for the editor to close (usually reported as "probably posted"). | After posting, Instagram returns to the feed, whose posts carry a "Share" button — a confirmation step matching "Share" could tap a random post. |
+| 19 | 5 | First non-success Instagram video stops the remaining videos of that run (message "video n/m"). | Continuing after a failed editor would stack screens; the user is told to finish by hand. |
+| 20 | 5 | The fallback (plain `ACTION_SEND` → "Story" in Instagram's chooser) is used when the App ID is blank or "Add to story" cannot be resolved; it is not retried after a failed "Add to story" run. | Matches spec §5.3.4 literally and keeps one attempt per video. |

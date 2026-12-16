@@ -106,4 +106,9 @@
     <string name="developer_options">Geliştirici seçenekleri</string>
     <string name="dump_tree_desc">Ekran ağacını kaydet: otomasyonun her adımda gördüklerini uygulamanın debug klasörüne yazar. WhatsApp veya Instagram değişince düğme adlarını güncellemeye yarar.</string>
     <string name="version_label">Sürüm %1$s</string>
+
+    <!-- Instagram -->
+    <string name="instagram_settings">Instagram</string>
+    <string name="facebook_app_id">Facebook App ID</string>
+    <string name="facebook_app_id_hint">Instagram\'ın "Hikayene ekle" ekranı için gerekli. developers.facebook.com adresinde ücretsiz bir uygulama oluşturup App ID\'sini buraya yapıştır. Boş bırakılırsa normal paylaşım ekranı kullanılır ve "Hikaye" seçilir.</string>
 </resources>

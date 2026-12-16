@@ -23,7 +23,4 @@ object Selectors {
 
     /** Instagram share chooser (fallback path): the "Story" destination. */
     val IG_STORY_TARGET = listOf("Hikaye", "Hikayeler", "Hikâye", "Story", "Stories")
-
-    /** Instagram final confirmation that some versions show after "Your story". */
-    val IG_SHARE_CONFIRM = listOf("Paylaş", "Share")
 }

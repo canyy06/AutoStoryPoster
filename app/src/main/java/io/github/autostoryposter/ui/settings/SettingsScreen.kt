@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -101,7 +103,22 @@ fun SettingsScreen(onOpenPermissions: () -> Unit, extraSections: @Composable () 
             )
         }
 
-        extraSections()
+        SettingsCard(stringResource(R.string.instagram_settings)) {
+            var appId by remember { mutableStateOf(settings.facebookAppId) }
+            OutlinedTextField(
+                value = appId,
+                onValueChange = { v ->
+                    appId = v.filter(Char::isDigit).take(20)
+                    vm.update { it.copy(facebookAppId = appId) }
+                },
+                label = { Text(stringResource(R.string.facebook_app_id)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth(),
+                supportingText = { Text(stringResource(R.string.facebook_app_id_hint)) },
+            )
+            extraSections()
+        }
 
         SettingsCard(stringResource(R.string.test_mode)) {
             SwitchRow(

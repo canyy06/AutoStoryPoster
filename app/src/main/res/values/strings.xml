@@ -108,4 +108,9 @@
     <string name="developer_options">Developer options</string>
     <string name="dump_tree_desc">Save screen tree: writes what the automation sees at each step to the app\'s debug folder. Helps update the button names when WhatsApp or Instagram change.</string>
     <string name="version_label">Version %1$s</string>
+
+    <!-- Instagram -->
+    <string name="instagram_settings">Instagram</string>
+    <string name="facebook_app_id">Facebook App ID</string>
+    <string name="facebook_app_id_hint">Needed for Instagram\'s "Add to your story" screen. Create a free app at developers.facebook.com and copy its App ID. Without it the app uses the normal share screen and picks "Story".</string>
 </resources>
