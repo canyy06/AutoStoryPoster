@@ -1,5 +1,6 @@
 package io.github.autostoryposter
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -10,6 +11,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import io.github.autostoryposter.share.Notifications
+import io.github.autostoryposter.share.ShareService
 import io.github.autostoryposter.ui.AppNavHost
 import io.github.autostoryposter.ui.theme.AutoStoryTheme
 
@@ -17,6 +20,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) handleRunIntent(intent)
         val settings = container.settings
         setContent {
             AutoStoryTheme {
@@ -32,5 +36,26 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleRunIntent(intent)
+    }
+
+    /** The "stories are ready" notification opens us with ACTION_RUN: run the flow now, user present. */
+    private fun handleRunIntent(intent: Intent?) {
+        if (intent?.action != ACTION_RUN) return
+        val id = intent.getLongExtra(EXTRA_RUN_SCHEDULE_ID, -1L)
+        intent.action = null // do not re-run on configuration change / recents
+        if (id > 0) {
+            Notifications.cancelReady(this)
+            ShareService.startNow(this, id)
+        }
+    }
+
+    companion object {
+        const val ACTION_RUN = "io.github.autostoryposter.action.RUN"
+        const val EXTRA_RUN_SCHEDULE_ID = "run_schedule_id"
     }
 }

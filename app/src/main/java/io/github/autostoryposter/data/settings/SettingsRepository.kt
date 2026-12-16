@@ -27,6 +27,8 @@ data class AppSettings(
     /** Epoch millis of the alarm that is currently armed, null if none. */
     val pendingRunAt: Long? = null,
     val pendingScheduleId: Long? = null,
+    /** Epoch millis of the newest scheduled slot already handled; guards against running a slot twice. */
+    val lastHandledSlot: Long = 0L,
     val graphConnected: Boolean = false,
     val igUserId: String = "",
 )
@@ -46,6 +48,7 @@ class SettingsRepository(context: Context) {
         val dumpTree = booleanPreferencesKey("dump_tree")
         val pendingRunAt = longPreferencesKey("pending_run_at")
         val pendingScheduleId = longPreferencesKey("pending_schedule_id")
+        val lastHandledSlot = longPreferencesKey("last_handled_slot")
         val graphConnected = booleanPreferencesKey("graph_connected")
         val igUserId = stringPreferencesKey("ig_user_id")
     }
@@ -56,6 +59,22 @@ class SettingsRepository(context: Context) {
 
     suspend fun update(transform: (AppSettings) -> AppSettings) {
         store.edit { prefs -> prefs.write(transform(prefs.toSettings())) }
+    }
+
+    /**
+     * Atomically marks [slotMillis] as handled. Returns false if this or a later slot was
+     * already handled, so a slot never runs twice (alarm + boot reconcile racing, clock changes).
+     */
+    suspend fun claimSlot(slotMillis: Long): Boolean {
+        var claimed = false
+        store.edit { prefs ->
+            val last = prefs[Keys.lastHandledSlot] ?: 0L
+            if (slotMillis > last) {
+                prefs[Keys.lastHandledSlot] = slotMillis
+                claimed = true
+            }
+        }
+        return claimed
     }
 
     private fun Preferences.toSettings(): AppSettings {
@@ -73,6 +92,7 @@ class SettingsRepository(context: Context) {
             dumpTree = this[Keys.dumpTree] ?: defaults.dumpTree,
             pendingRunAt = this[Keys.pendingRunAt],
             pendingScheduleId = this[Keys.pendingScheduleId],
+            lastHandledSlot = this[Keys.lastHandledSlot] ?: 0L,
             graphConnected = this[Keys.graphConnected] ?: defaults.graphConnected,
             igUserId = this[Keys.igUserId] ?: defaults.igUserId,
         )
@@ -89,6 +109,7 @@ class SettingsRepository(context: Context) {
         if (s.pendingRunAt != null) this[Keys.pendingRunAt] = s.pendingRunAt else remove(Keys.pendingRunAt)
         if (s.pendingScheduleId != null) this[Keys.pendingScheduleId] = s.pendingScheduleId
         else remove(Keys.pendingScheduleId)
+        this[Keys.lastHandledSlot] = s.lastHandledSlot
         this[Keys.graphConnected] = s.graphConnected
         this[Keys.igUserId] = s.igUserId
     }

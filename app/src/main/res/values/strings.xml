@@ -30,4 +30,35 @@
     <string name="long_video_warning">Longer than 60 s: WhatsApp may split it or ask you to trim it.</string>
     <string name="delete_video_title">Delete video?</string>
     <string name="delete_video_text">\"%1$s\" will be deleted from the app and removed from the plan.</string>
+
+    <string name="ok">OK</string>
+    <string name="change">Change</string>
+
+    <!-- Targets -->
+    <string name="target_whatsapp_business">WhatsApp Business status</string>
+    <string name="target_whatsapp">WhatsApp status</string>
+    <string name="target_instagram">Instagram story</string>
+
+    <!-- Plan -->
+    <string name="plan_title">Sharing plan</string>
+    <string name="plan_time">Time</string>
+    <string name="plan_days">Days</string>
+    <string name="every_day">Every day</string>
+    <string name="plan_videos">Videos (in sharing order)</string>
+    <string name="plan_videos_order_hint">Hold the ≡ handle and drag to change the order.</string>
+    <string name="choose_videos">Choose videos</string>
+    <string name="plan_no_library">Add videos in the Videos tab first.</string>
+    <string name="remove_from_plan">Remove from plan</string>
+    <string name="drag_to_reorder">Drag to reorder</string>
+    <string name="plan_targets">Where to share</string>
+    <string name="plan_incomplete">Choose at least one day, one video and one place to share.</string>
+    <string name="save_plan">Save plan</string>
+    <string name="plan_saved">Plan saved. It runs automatically until you change it.</string>
+
+    <!-- Notifications -->
+    <string name="channel_share">Sharing</string>
+    <string name="channel_alerts">Alerts</string>
+    <string name="notification_title_business">AutoStoryPoster · %1$s</string>
+    <string name="notification_running">Sharing your stories…</string>
+    <string name="notification_ready">Time to share! Your stories are ready. Tap to share them now.</string>
 </resources>

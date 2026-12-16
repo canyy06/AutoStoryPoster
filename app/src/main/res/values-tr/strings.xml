@@ -28,4 +28,35 @@
     <string name="long_video_warning">60 saniyeden uzun: WhatsApp bu videoyu bölebilir veya kırpmanı isteyebilir.</string>
     <string name="delete_video_title">Video silinsin mi?</string>
     <string name="delete_video_text">\"%1$s\" uygulamadan silinecek ve plandan çıkarılacak.</string>
+
+    <string name="ok">Tamam</string>
+    <string name="change">Değiştir</string>
+
+    <!-- Targets -->
+    <string name="target_whatsapp_business">WhatsApp Business durumu</string>
+    <string name="target_whatsapp">WhatsApp durumu</string>
+    <string name="target_instagram">Instagram hikayesi</string>
+
+    <!-- Plan -->
+    <string name="plan_title">Paylaşım planı</string>
+    <string name="plan_time">Saat</string>
+    <string name="plan_days">Günler</string>
+    <string name="every_day">Her gün</string>
+    <string name="plan_videos">Videolar (paylaşım sırasıyla)</string>
+    <string name="plan_videos_order_hint">Sırayı değiştirmek için ≡ tutamacını basılı tutup sürükle.</string>
+    <string name="choose_videos">Video seç</string>
+    <string name="plan_no_library">Önce Videolar sekmesinden video ekle.</string>
+    <string name="remove_from_plan">Plandan çıkar</string>
+    <string name="drag_to_reorder">Sıralamak için sürükle</string>
+    <string name="plan_targets">Nerede paylaşılsın</string>
+    <string name="plan_incomplete">En az bir gün, bir video ve bir paylaşım yeri seç.</string>
+    <string name="save_plan">Planı kaydet</string>
+    <string name="plan_saved">Plan kaydedildi. Sen değiştirene kadar otomatik çalışacak.</string>
+
+    <!-- Notifications -->
+    <string name="channel_share">Paylaşım</string>
+    <string name="channel_alerts">Uyarılar</string>
+    <string name="notification_title_business">AutoStoryPoster · %1$s</string>
+    <string name="notification_running">Hikayeler paylaşılıyor…</string>
+    <string name="notification_ready">Paylaşım zamanı geldi! Hikayeler hazır, paylaşmak için dokun.</string>
 </resources>
