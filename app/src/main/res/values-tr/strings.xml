@@ -126,4 +126,52 @@
     <string name="instagram_api_ok">Bağlandı: %1$s</string>
     <string name="instagram_api_error">Bağlantı başarısız: %1$s</string>
     <string name="instagram_api_note">Token sadece bu telefonda şifreli saklanır. API ile paylaşım için videoların yükleneceği bir yer de gerekir; bu sürümde henüz yok. O zamana kadar Instagram paylaşımları "elle paylaşım gerekiyor" der.</string>
+
+    <!-- Home -->
+    <string name="next_share">Bir sonraki paylaşım</string>
+    <string name="next_share_none">Planlanmış paylaşım yok. Planı kurmak için buraya dokun.</string>
+    <string name="next_share_paused">Plan duraklatıldı.</string>
+    <string name="day_today">Bugün</string>
+    <string name="day_tomorrow">Yarın</string>
+    <string name="today_title">Bugün</string>
+    <string name="result_pending">Bekliyor</string>
+    <string name="share_now">Şimdi paylaş</string>
+    <string name="share_now_disabled">Önce planı kur: en az bir video, bir gün ve bir paylaşım yeri.</string>
+    <string name="plan_active">Plan açık</string>
+    <string name="plan_paused">Plan duraklatıldı</string>
+    <string name="plan_pause_hint">Otomatik paylaşımı duraklatmak için kapat.</string>
+    <string name="plan_resume_hint">Otomatik paylaşıma devam etmek için aç.</string>
+    <plurals name="permissions_missing">
+        <item quantity="one">Otomatik paylaşım için %d ayar eksik, düzeltmek için dokun.</item>
+        <item quantity="other">Otomatik paylaşım için %d ayar eksik, düzeltmek için dokun.</item>
+    </plurals>
+
+    <!-- Permissions -->
+    <string name="back">Geri</string>
+    <string name="open">Aç</string>
+    <string name="perm_ok">Tamam</string>
+    <string name="perm_missing">Eksik</string>
+    <string name="permissions_intro">Otomatik paylaşım için bu ayarlar gerekli. "Aç"a dokun, ayarı aç ve buraya geri dön.</string>
+    <string name="perm_notifications">Bildirimler</string>
+    <string name="perm_notifications_desc">Paylaşım zamanı geldiğinde ve sonucu sana haber vermek için.</string>
+    <string name="perm_exact_alarm">Alarmlar ve hatırlatıcılar</string>
+    <string name="perm_exact_alarm_desc">Paylaşımı tam planlanan saatte başlatmak için.</string>
+    <string name="perm_battery">Pil kısıtlaması olmasın</string>
+    <string name="perm_battery_desc">Android uygulamayı plan saatinden önce uyutmasın diye.</string>
+    <string name="perm_accessibility">Erişilebilirlik servisi</string>
+    <string name="perm_accessibility_desc">Erişilebilirlik → Yüklü uygulamalar altında "AutoStoryPoster otomatik paylaşım"ı bul ve aç. Paylaşım düğmelerine senin yerine dokunur.</string>
+    <string name="perm_restricted_title">Erişilebilirlik açılmıyor mu?</string>
+    <string name="perm_restricted_text">Android 13 ve üstü, APK ile kurulan uygulamalarda bu ayarı kilitler. Ayarlar → Uygulamalar → AutoStoryPoster → sağ üstteki ⋮ → "Kısıtlanmış ayarlara izin ver"e dokun, sonra erişilebilirliği tekrar aç.</string>
+    <string name="perm_open_app_info">Uygulama bilgisini aç</string>
+    <string name="perm_oem_title">%1$d. Telefon markası ayarı</string>
+    <string name="perm_oem_xiaomi">Xiaomi / Redmi / POCO: AutoStoryPoster için "Otomatik başlatma"yı aç ve Pil tasarrufunu "Kısıtlama yok" yap (Ayarlar → Uygulamalar → AutoStoryPoster → Pil tasarrufu).</string>
+    <string name="perm_oem_samsung">Samsung: Ayarlar → Pil → Arka plan kullanım sınırları → AutoStoryPoster "Uyku modundaki uygulamalar" veya "Derin uyku modundaki uygulamalar" listesinde OLMASIN; "Hiçbir zaman uyku modunda olmayan uygulamalar"a ekle.</string>
+    <string name="perm_oem_open_failed">Bu ekran otomatik açılamadı. Lütfen yukarıdaki adımları Ayarlar uygulamasında elle yap.</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">AutoStoryPoster\'a hoş geldin</string>
+    <string name="welcome_text">Günlük videolarını seçtiğin saatte WhatsApp durumu ve Instagram hikayesi olarak otomatik paylaş.</string>
+    <string name="welcome_steps">1. Videolarını bir kez ekle.\n2. Saati, günleri ve nerede paylaşılacağını seç.\n3. İzinleri aç. Hepsi bu.</string>
+    <string name="welcome_permissions">İzinleri ayarla</string>
+    <string name="welcome_start">Başla</string>
 </resources>

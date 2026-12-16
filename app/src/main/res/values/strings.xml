@@ -128,4 +128,52 @@
     <string name="instagram_api_ok">Connected to %1$s</string>
     <string name="instagram_api_error">Connection failed: %1$s</string>
     <string name="instagram_api_note">The token is stored encrypted on this phone only. Posting through the API also needs a place to upload the videos, which is not set up in this version: until then Instagram runs will say "needs manual sharing".</string>
+
+    <!-- Home -->
+    <string name="next_share">Next share</string>
+    <string name="next_share_none">No upcoming share. Tap here to set up your plan.</string>
+    <string name="next_share_paused">The plan is paused.</string>
+    <string name="day_today">Today</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <string name="today_title">Today</string>
+    <string name="result_pending">Waiting</string>
+    <string name="share_now">Share now</string>
+    <string name="share_now_disabled">Set up the plan first: at least one video, one day and one place to share.</string>
+    <string name="plan_active">Plan is on</string>
+    <string name="plan_paused">Plan is paused</string>
+    <string name="plan_pause_hint">Turn off to pause automatic sharing.</string>
+    <string name="plan_resume_hint">Turn on to continue automatic sharing.</string>
+    <plurals name="permissions_missing">
+        <item quantity="one">%d setting is missing for automatic sharing. Tap to fix.</item>
+        <item quantity="other">%d settings are missing for automatic sharing. Tap to fix.</item>
+    </plurals>
+
+    <!-- Permissions -->
+    <string name="back">Back</string>
+    <string name="open">Open</string>
+    <string name="perm_ok">Done</string>
+    <string name="perm_missing">Missing</string>
+    <string name="permissions_intro">Automatic sharing needs these settings. Tap "Open", turn the setting on, then come back here.</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_desc">To tell you when it is time to share and how it went.</string>
+    <string name="perm_exact_alarm">Alarms and reminders</string>
+    <string name="perm_exact_alarm_desc">To start sharing exactly at the planned time.</string>
+    <string name="perm_battery">No battery restriction</string>
+    <string name="perm_battery_desc">So Android does not put the app to sleep before the planned time.</string>
+    <string name="perm_accessibility">Accessibility service</string>
+    <string name="perm_accessibility_desc">Find "AutoStoryPoster automatic sharing" under Accessibility → Installed apps and turn it on. It taps the share buttons for you.</string>
+    <string name="perm_restricted_title">Can\'t turn on accessibility?</string>
+    <string name="perm_restricted_text">Apps installed from an APK are locked by Android 13+. Go to Settings → Apps → AutoStoryPoster → ⋮ (top right) → "Allow restricted settings", then turn accessibility on again.</string>
+    <string name="perm_open_app_info">Open app info</string>
+    <string name="perm_oem_title">%1$d. Phone brand setting</string>
+    <string name="perm_oem_xiaomi">Xiaomi / Redmi / POCO: turn on "Autostart" for AutoStoryPoster and set Battery saver to "No restrictions" (Settings → Apps → AutoStoryPoster → Battery saver).</string>
+    <string name="perm_oem_samsung">Samsung: Settings → Battery → Background usage limits → make sure AutoStoryPoster is NOT in "Sleeping apps" or "Deep sleeping apps", and add it to "Never sleeping apps".</string>
+    <string name="perm_oem_open_failed">This screen could not be opened automatically. Please follow the steps above in the Settings app.</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">Welcome to AutoStoryPoster</string>
+    <string name="welcome_text">Post your daily videos as WhatsApp status and Instagram story automatically, at the time you choose.</string>
+    <string name="welcome_steps">1. Add your videos once.\n2. Choose the time, days and where to share.\n3. Turn on the permissions. That\'s it.</string>
+    <string name="welcome_permissions">Set up permissions</string>
+    <string name="welcome_start">Start</string>
 </resources>
