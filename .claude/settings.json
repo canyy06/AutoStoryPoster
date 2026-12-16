@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read", "Edit", "Write", "Glob", "Grep",
+      "WebSearch", "WebFetch",
+      "Bash(./gradlew:*)", "Bash(gradlew:*)", "Bash(gradlew.bat:*)", "Bash(.\\gradlew.bat:*)",
+      "Bash(gradle:*)", "Bash(java:*)", "Bash(sdkmanager:*)",
+      "Bash(git init:*)", "Bash(git add:*)", "Bash(git commit:*)", "Bash(git status:*)",
+      "Bash(git diff:*)", "Bash(git log:*)", "Bash(git branch:*)", "Bash(git checkout:*)",
+      "Bash(mkdir:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(cd:*)", "Bash(echo:*)",
+      "Bash(where:*)", "Bash(which:*)", "Bash(find:*)", "Bash(grep:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)", "Bash(rm -rf:*)", "Bash(del /s:*)", "Bash(rmdir /s:*)"
+    ]
+  }
+}
