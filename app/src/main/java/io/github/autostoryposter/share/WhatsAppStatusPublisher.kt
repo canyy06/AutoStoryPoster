@@ -8,6 +8,7 @@ import io.github.autostoryposter.automation.AutomationScript
 import io.github.autostoryposter.automation.Selectors
 import io.github.autostoryposter.automation.Step
 import io.github.autostoryposter.data.InstalledApps
+import io.github.autostoryposter.data.MediaTypes
 import io.github.autostoryposter.data.model.RunResult
 import io.github.autostoryposter.data.model.Target
 import java.io.File
@@ -34,19 +35,19 @@ class WhatsAppStatusPublisher(
             return PublishResult(RunResult.NEEDS_MANUAL, "accessibility service is off")
         }
         val contentUris = videos.map(uris::uriFor)
-        val intent = buildIntent(contentUris)
+        val intent = buildIntent(contentUris, MediaTypes.shareMime(videos.map { it.name }))
         return AutomationController.run(script(target.packageName), testMode, debugDir) {
             context.startActivity(intent)
         }
     }
 
-    private fun buildIntent(contentUris: List<Uri>): Intent {
+    private fun buildIntent(contentUris: List<Uri>, mime: String): Intent {
         val intent = if (contentUris.size == 1) {
             Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, contentUris.first())
         } else {
             Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(contentUris))
         }
-        intent.type = "video/*"
+        intent.type = mime
         intent.setPackage(target.packageName)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         uris.grant(intent, contentUris, target.packageName)

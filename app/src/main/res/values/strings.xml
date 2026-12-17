@@ -18,17 +18,17 @@
     <string name="more_options">More options</string>
 
     <!-- Video library -->
-    <string name="library_title">Video library</string>
-    <string name="add_videos">Add videos</string>
-    <string name="library_empty">No videos yet. Tap \"Add videos\" and pick the videos you share every day. They are copied into the app, so deleting them from the gallery is fine.</string>
-    <string name="copying_progress">Copying video %1$d of %2$d…</string>
+    <string name="library_title">Videos and photos</string>
+    <string name="add_videos">Add videos or photos</string>
+    <string name="library_empty">Nothing here yet. Tap \"Add videos or photos\" and pick what you share every day. Everything is copied into the app, so deleting it from the gallery is fine.</string>
+    <string name="copying_progress">Copying %1$d of %2$d…</string>
     <plurals name="import_done">
-        <item quantity="one">%d video added</item>
-        <item quantity="other">%d videos added</item>
+        <item quantity="one">%d item added</item>
+        <item quantity="other">%d items added</item>
     </plurals>
     <string name="import_partial">%1$d added, %2$d could not be copied (not enough space or unreadable file)</string>
     <string name="long_video_warning">Longer than 60 s: WhatsApp may split it or ask you to trim it.</string>
-    <string name="delete_video_title">Delete video?</string>
+    <string name="delete_video_title">Delete?</string>
     <string name="delete_video_text">\"%1$s\" will be deleted from the app and removed from the plan.</string>
 
     <string name="ok">OK</string>
@@ -44,14 +44,14 @@
     <string name="plan_time">Time</string>
     <string name="plan_days">Days</string>
     <string name="every_day">Every day</string>
-    <string name="plan_videos">Videos (in sharing order)</string>
+    <string name="plan_videos">Videos and photos (in sharing order)</string>
     <string name="plan_videos_order_hint">Hold the ≡ handle and drag to change the order.</string>
-    <string name="choose_videos">Choose videos</string>
-    <string name="plan_no_library">Add videos in the Videos tab first.</string>
+    <string name="choose_videos">Choose videos or photos</string>
+    <string name="plan_no_library">Add videos or photos in the Videos tab first.</string>
     <string name="remove_from_plan">Remove from plan</string>
     <string name="drag_to_reorder">Drag to reorder</string>
     <string name="plan_targets">Where to share</string>
-    <string name="plan_incomplete">Choose at least one day, one video and one place to share.</string>
+    <string name="plan_incomplete">Choose at least one day, one video or photo and one place to share.</string>
     <string name="save_plan">Save plan</string>
     <string name="plan_saved">Plan saved. It runs automatically until you change it.</string>
 
@@ -80,8 +80,8 @@
     <string name="outcome_missed">⏭️ missed</string>
     <string name="summary_manual_hint">WhatsApp or Instagram may have changed their look. Please share by hand today.</string>
     <plurals name="video_count">
-        <item quantity="one">%d video</item>
-        <item quantity="other">%d videos</item>
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
     </plurals>
 
     <!-- History -->
@@ -138,7 +138,7 @@
     <string name="today_title">Today</string>
     <string name="result_pending">Waiting</string>
     <string name="share_now">Share now</string>
-    <string name="share_now_disabled">Set up the plan first: at least one video, one day and one place to share.</string>
+    <string name="share_now_disabled">Set up the plan first: at least one video or photo, one day and one place to share.</string>
     <string name="plan_active">Plan is on</string>
     <string name="plan_paused">Plan is paused</string>
     <string name="plan_pause_hint">Turn off to pause automatic sharing.</string>
@@ -172,8 +172,9 @@
 
     <!-- Onboarding -->
     <string name="welcome_title">Welcome to AutoStoryPoster</string>
-    <string name="welcome_text">Post your daily videos as WhatsApp status and Instagram story automatically, at the time you choose.</string>
-    <string name="welcome_steps">1. Add your videos once.\n2. Choose the time, days and where to share.\n3. Turn on the permissions. That\'s it.</string>
+    <string name="welcome_text">Post your daily videos and photos as WhatsApp status and Instagram story automatically, at the time you choose.</string>
+    <string name="welcome_steps">1. Add your videos and photos once.\n2. Choose the time, days and where to share.\n3. Turn on the permissions. That\'s it.</string>
     <string name="welcome_permissions">Set up permissions</string>
     <string name="welcome_start">Start</string>
+    <string name="media_photo">Photo</string>
 </resources>

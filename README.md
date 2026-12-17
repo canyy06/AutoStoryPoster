@@ -1,8 +1,8 @@
 # AutoStoryPoster
 
-**Post your daily promo videos as WhatsApp status and Instagram story, automatically, at the time you choose.**
+**Post your daily promo videos and photos as WhatsApp status and Instagram story, automatically, at the time you choose.**
 
-AutoStoryPoster is a free, open-source Android app for small businesses (cafés, kiosks, shops…) that share the same promotional videos every day. Add the videos once, set a plan (time, days, where to share), and the app does the tapping for you every day until you change the plan.
+AutoStoryPoster is a free, open-source Android app for small businesses (cafés, kiosks, shops…) that share the same promotional videos and photos every day. Add them once, set a plan (time, days, where to share), and the app does the tapping for you every day until you change the plan.
 
 - Simple, large-button interface made for people who are not tech-savvy
 - English and Turkish (follows the phone language)
@@ -20,7 +20,7 @@ AutoStoryPoster is a free, open-source Android app for small businesses (cafés,
 
 ## How it works
 
-1. **Videos are copied into the app** (`filesDir/videos/`), so deleting them from the gallery does not break the plan.
+1. **Videos and photos are copied into the app** (`filesDir/videos/`), so deleting them from the gallery does not break the plan.
 2. **One alarm** (`AlarmManager.setExactAndAllowWhileIdle`) is armed for the next run only. After each run, boot, time change or app update, the next one is computed and armed again. A run missed because the phone was off is done later the same day, otherwise recorded as "Missed".
 3. At the planned time a **foreground service** starts and, depending on the sharing mode:
    - **With notification (default):** shows "Stories are ready, tap to share". Tapping it runs the flow in front of you.

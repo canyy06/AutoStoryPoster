@@ -57,6 +57,7 @@ import io.github.autostoryposter.scheduling.DaysOfWeek
 import io.github.autostoryposter.ui.appViewModel
 import io.github.autostoryposter.ui.components.BigButton
 import io.github.autostoryposter.ui.library.VideoThumbnail
+import io.github.autostoryposter.ui.library.durationLabel
 import io.github.autostoryposter.ui.targetLabel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -165,7 +166,7 @@ fun ScheduleScreen() {
                             VideoThumbnail(vm.thumbFile(video.id), Modifier.size(56.dp))
                             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                 Text(video.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text(VideoFiles.formatDuration(video.durationMs), style = MaterialTheme.typography.bodySmall)
+                                Text(durationLabel(video), style = MaterialTheme.typography.bodySmall)
                             }
                             IconButton(onClick = { vm.removeVideo(video.id) }) {
                                 Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.remove_from_plan))

@@ -16,17 +16,17 @@
     <string name="more_options">Diğer seçenekler</string>
 
     <!-- Video library -->
-    <string name="library_title">Video kütüphanesi</string>
-    <string name="add_videos">Video ekle</string>
-    <string name="library_empty">Henüz video yok. \"Video ekle\"ye dokun ve her gün paylaştığın videoları seç. Videolar uygulamanın içine kopyalanır, galeriden silsen de sorun olmaz.</string>
-    <string name="copying_progress">Video kopyalanıyor: %1$d / %2$d…</string>
+    <string name="library_title">Videolar ve görseller</string>
+    <string name="add_videos">Video veya görsel ekle</string>
+    <string name="library_empty">Henüz bir şey yok. \"Video veya görsel ekle\"ye dokun ve her gün paylaştıklarını seç. Hepsi uygulamanın içine kopyalanır, galeriden silsen de sorun olmaz.</string>
+    <string name="copying_progress">Kopyalanıyor: %1$d / %2$d…</string>
     <plurals name="import_done">
-        <item quantity="one">%d video eklendi</item>
-        <item quantity="other">%d video eklendi</item>
+        <item quantity="one">%d içerik eklendi</item>
+        <item quantity="other">%d içerik eklendi</item>
     </plurals>
-    <string name="import_partial">%1$d video eklendi, %2$d video kopyalanamadı (yer yok veya dosya okunamadı)</string>
+    <string name="import_partial">%1$d içerik eklendi, %2$d tanesi kopyalanamadı (yer yok veya dosya okunamadı)</string>
     <string name="long_video_warning">60 saniyeden uzun: WhatsApp bu videoyu bölebilir veya kırpmanı isteyebilir.</string>
-    <string name="delete_video_title">Video silinsin mi?</string>
+    <string name="delete_video_title">Silinsin mi?</string>
     <string name="delete_video_text">\"%1$s\" uygulamadan silinecek ve plandan çıkarılacak.</string>
 
     <string name="ok">Tamam</string>
@@ -42,14 +42,14 @@
     <string name="plan_time">Saat</string>
     <string name="plan_days">Günler</string>
     <string name="every_day">Her gün</string>
-    <string name="plan_videos">Videolar (paylaşım sırasıyla)</string>
+    <string name="plan_videos">Videolar ve görseller (paylaşım sırasıyla)</string>
     <string name="plan_videos_order_hint">Sırayı değiştirmek için ≡ tutamacını basılı tutup sürükle.</string>
-    <string name="choose_videos">Video seç</string>
-    <string name="plan_no_library">Önce Videolar sekmesinden video ekle.</string>
+    <string name="choose_videos">Video veya görsel seç</string>
+    <string name="plan_no_library">Önce Videolar sekmesinden video veya görsel ekle.</string>
     <string name="remove_from_plan">Plandan çıkar</string>
     <string name="drag_to_reorder">Sıralamak için sürükle</string>
     <string name="plan_targets">Nerede paylaşılsın</string>
-    <string name="plan_incomplete">En az bir gün, bir video ve bir paylaşım yeri seç.</string>
+    <string name="plan_incomplete">En az bir gün, bir video veya görsel ve bir paylaşım yeri seç.</string>
     <string name="save_plan">Planı kaydet</string>
     <string name="plan_saved">Plan kaydedildi. Sen değiştirene kadar otomatik çalışacak.</string>
 
@@ -78,8 +78,8 @@
     <string name="outcome_missed">⏭️ kaçırıldı</string>
     <string name="summary_manual_hint">WhatsApp\'ın veya Instagram\'ın görünümü değişmiş olabilir, bugün elle paylaş.</string>
     <plurals name="video_count">
-        <item quantity="one">%d video</item>
-        <item quantity="other">%d video</item>
+        <item quantity="one">%d içerik</item>
+        <item quantity="other">%d içerik</item>
     </plurals>
 
     <!-- History -->
@@ -136,7 +136,7 @@
     <string name="today_title">Bugün</string>
     <string name="result_pending">Bekliyor</string>
     <string name="share_now">Şimdi paylaş</string>
-    <string name="share_now_disabled">Önce planı kur: en az bir video, bir gün ve bir paylaşım yeri.</string>
+    <string name="share_now_disabled">Önce planı kur: en az bir video veya görsel, bir gün ve bir paylaşım yeri.</string>
     <string name="plan_active">Plan açık</string>
     <string name="plan_paused">Plan duraklatıldı</string>
     <string name="plan_pause_hint">Otomatik paylaşımı duraklatmak için kapat.</string>
@@ -170,8 +170,9 @@
 
     <!-- Onboarding -->
     <string name="welcome_title">AutoStoryPoster\'a hoş geldin</string>
-    <string name="welcome_text">Günlük videolarını seçtiğin saatte WhatsApp durumu ve Instagram hikayesi olarak otomatik paylaş.</string>
-    <string name="welcome_steps">1. Videolarını bir kez ekle.\n2. Saati, günleri ve nerede paylaşılacağını seç.\n3. İzinleri aç. Hepsi bu.</string>
+    <string name="welcome_text">Günlük videolarını ve görsellerini seçtiğin saatte WhatsApp durumu ve Instagram hikayesi olarak otomatik paylaş.</string>
+    <string name="welcome_steps">1. Videolarını ve görsellerini bir kez ekle.\n2. Saati, günleri ve nerede paylaşılacağını seç.\n3. İzinleri aç. Hepsi bu.</string>
     <string name="welcome_permissions">İzinleri ayarla</string>
     <string name="welcome_start">Başla</string>
+    <string name="media_photo">Görsel</string>
 </resources>

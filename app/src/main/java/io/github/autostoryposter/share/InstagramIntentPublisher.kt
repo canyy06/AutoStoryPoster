@@ -10,6 +10,7 @@ import io.github.autostoryposter.automation.AutomationScript
 import io.github.autostoryposter.automation.Selectors
 import io.github.autostoryposter.automation.Step
 import io.github.autostoryposter.data.InstalledApps
+import io.github.autostoryposter.data.MediaTypes
 import io.github.autostoryposter.data.model.RunResult
 import io.github.autostoryposter.data.model.Target
 import kotlinx.coroutines.delay
@@ -44,8 +45,8 @@ object InstagramIntents {
 }
 
 /**
- * Instagram story through the real app. The "Add to story" intent takes one video, so each
- * video is posted separately, waiting for Instagram to finish in between.
+ * Instagram story through the real app. The "Add to story" intent takes one photo or video,
+ * so each item is posted separately, waiting for Instagram to finish in between.
  */
 class InstagramIntentPublisher(
     private val context: Context,
@@ -62,11 +63,13 @@ class InstagramIntentPublisher(
         if (!AutomationController.isServiceEnabled(context)) {
             return PublishResult(RunResult.NEEDS_MANUAL, "accessibility service is off")
         }
-        val probe = videos.firstOrNull()?.let(uris::uriFor) ?: return PublishResult(RunResult.FAILED, "no videos")
+        val first = videos.firstOrNull() ?: return PublishResult(RunResult.FAILED, "no videos")
+        val probe = uris.uriFor(first)
+        val probeMime = MediaTypes.mimeFor(first.name)
         val route = InstagramIntents.chooseRoute(
             facebookAppId,
-            addToStoryResolvable = resolvable(addToStoryIntent(probe)),
-            sendResolvable = resolvable(sendIntent(probe)),
+            addToStoryResolvable = resolvable(addToStoryIntent(probe, probeMime)),
+            sendResolvable = resolvable(sendIntent(probe, probeMime)),
         )
         if (route == InstagramIntents.Route.MANUAL) {
             return PublishResult(RunResult.NEEDS_MANUAL, "Instagram cannot receive shared videos")
@@ -75,7 +78,8 @@ class InstagramIntentPublisher(
         videos.forEachIndexed { i, file ->
             if (i > 0) delay(BETWEEN_VIDEOS_MS)
             val uri = uris.uriFor(file)
-            val intent = if (route == InstagramIntents.Route.ADD_TO_STORY) addToStoryIntent(uri) else sendIntent(uri)
+            val mime = MediaTypes.mimeFor(file.name)
+            val intent = if (route == InstagramIntents.Route.ADD_TO_STORY) addToStoryIntent(uri, mime) else sendIntent(uri, mime)
             uris.grant(intent, listOf(uri), target.packageName)
             val r = AutomationController.run(InstagramIntents.script(route), testMode, debugDir) {
                 context.startActivity(intent)
@@ -88,15 +92,15 @@ class InstagramIntentPublisher(
         return PublishResult(RunResult.SUCCESS, if (unverified) AutomationEngine.UNVERIFIED else null)
     }
 
-    private fun addToStoryIntent(uri: Uri) = Intent(InstagramIntents.ACTION_ADD_TO_STORY).apply {
-        setDataAndType(uri, "video/*")
+    private fun addToStoryIntent(uri: Uri, mime: String) = Intent(InstagramIntents.ACTION_ADD_TO_STORY).apply {
+        setDataAndType(uri, mime)
         putExtra(InstagramIntents.EXTRA_SOURCE_APPLICATION, facebookAppId)
         setPackage(target.packageName)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
-    private fun sendIntent(uri: Uri) = Intent(Intent.ACTION_SEND).apply {
-        type = "video/*"
+    private fun sendIntent(uri: Uri, mime: String) = Intent(Intent.ACTION_SEND).apply {
+        type = mime
         putExtra(Intent.EXTRA_STREAM, uri)
         setPackage(target.packageName)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

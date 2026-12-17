@@ -2,6 +2,7 @@ package io.github.autostoryposter.data
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -54,7 +55,9 @@ class VideoRepository(
         return try {
             val (name, size) = queryNameAndSize(uri)
             val mime = resolver.getType(uri)
-            val ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime ?: "") ?: "mp4"
+            val isImageMime = mime?.startsWith("image/") == true
+            val ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime ?: "")
+                ?: if (isImageMime) "jpg" else "mp4"
             val dest = files.videoFile(files.newFileName(ext)).also { target = it }
             val input = resolver.openInputStream(uri) ?: error("cannot open $uri")
             input.use { inp ->
@@ -70,7 +73,7 @@ class VideoRepository(
                     }
                 }
             }
-            val durationMs = readDuration(dest)
+            val durationMs = if (MediaTypes.isImage(dest.name)) 0L else readDuration(dest)
             val id = dao.insert(
                 VideoEntity(
                     fileName = dest.name,
@@ -125,7 +128,9 @@ class VideoRepository(
         }
     }
 
-    private fun writeThumbnail(video: File, out: File) {
+    private fun writeThumbnail(media: File, out: File) {
+        if (MediaTypes.isImage(media.name)) return writeImageThumbnail(media, out)
+        val video = media
         val r = MediaMetadataRetriever()
         try {
             r.setDataSource(video.absolutePath)
@@ -140,6 +145,21 @@ class VideoRepository(
             Log.w(TAG, "Thumbnail failed", e) // not fatal: the grid shows a placeholder
         } finally {
             r.release()
+        }
+    }
+
+    /** Decodes a downsampled copy of a photo (never the full-size bitmap) and saves it as JPEG. */
+    private fun writeImageThumbnail(image: File, out: File) {
+        try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(image.absolutePath, bounds)
+            var sample = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 480) sample *= 2
+            val bmp = BitmapFactory.decodeFile(image.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
+                ?: return
+            FileOutputStream(out).use { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }
+        } catch (e: Exception) {
+            Log.w(TAG, "Image thumbnail failed", e)
         }
     }
 

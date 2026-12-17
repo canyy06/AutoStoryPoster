@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.autostoryposter.R
+import io.github.autostoryposter.data.MediaTypes
 import io.github.autostoryposter.data.VideoFiles
 import io.github.autostoryposter.data.db.VideoEntity
 import io.github.autostoryposter.ui.appViewModel
@@ -91,7 +92,7 @@ fun LibraryScreen() {
                 icon = Icons.Filled.Add,
                 enabled = progress == null,
                 onClick = {
-                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
                 },
             )
             progress?.let { p ->
@@ -158,7 +159,7 @@ private fun VideoCard(
                 shape = RoundedCornerShape(6.dp),
                 modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
             ) {
-                Text(VideoFiles.formatDuration(video.durationMs), Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                Text(durationLabel(video), Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
             }
         }
         Row(Modifier.padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -197,6 +198,12 @@ private fun VideoCard(
         }
     }
 }
+
+/** "0:15" for a video, "Photo" for a picture. */
+@Composable
+fun durationLabel(video: VideoEntity): String =
+    if (MediaTypes.isImage(video.fileName)) stringResource(R.string.media_photo)
+    else VideoFiles.formatDuration(video.durationMs)
 
 @Composable
 private fun RenameDialog(initial: String, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
