@@ -33,11 +33,13 @@ object NodeMatcher {
     /**
      * Exact match on text or content description wins (in selector order); only if nothing
      * matches exactly is a prefix match accepted. This keeps "Durum" from hitting "Durum güncellemeleri".
+     * With [exact], prefix matches are never accepted (WhatsApp's list title "Gönder…" is not "Gönder").
      */
-    fun find(root: NodeView, selectors: List<String>): NodeView? {
+    fun find(root: NodeView, selectors: List<String>, exact: Boolean = false): NodeView? {
         val nodes = flatten(root)
         val wanted = selectors.map(::normalize).filter { it.isNotEmpty() }
         for (w in wanted) nodes.firstOrNull { n -> labels(n).any { it == w } }?.let { return it }
+        if (exact) return null
         for (w in wanted) nodes.firstOrNull { n -> labels(n).any { it.startsWith(w) } }?.let { return it }
         return null
     }

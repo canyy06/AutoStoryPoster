@@ -45,7 +45,7 @@ class AutomationAccessibilityService : AccessibilityService() {
         if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
             event.packageName?.toString() == task.script.packageName
         ) {
-            task.engine.onWindowChanged()
+            task.engine.onWindowChanged(SystemClock.elapsedRealtime())
         }
         tick(task)
     }

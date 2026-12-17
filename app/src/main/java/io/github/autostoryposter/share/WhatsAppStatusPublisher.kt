@@ -60,14 +60,19 @@ class WhatsAppStatusPublisher(
             packageName = packageName,
             requireNewWindow = true,
             steps = listOf(
-                Step.Click(Selectors.WA_MY_STATUS, timeoutMs = 20_000),
+                // "My status" is not clickable itself, so it gets a screen tap, which is sometimes
+                // lost: tap again if neither the editor nor a send button shows up. Exact labels
+                // only: the share list's title "Gönder…" and the editor's "Durum (…)" must not match.
+                Step.Click(Selectors.WA_MY_STATUS, timeoutMs = 20_000, exact = true, retries = 2),
                 // The media editor can take a moment to open: wait longer before looking again,
                 // so the second step does not hit the picker's send button a second time.
-                Step.Click(Selectors.WA_SEND, timeoutMs = 15_000, isSend = true, settleMs = 3_000),
+                Step.Click(Selectors.WA_SEND, timeoutMs = 15_000, isSend = true, settleMs = 3_000, exact = true),
                 // Usually a media editor with a second send button follows.
-                Step.Click(Selectors.WA_SEND, timeoutMs = 10_000, optional = true, isSend = true, settleMs = 2_000),
+                Step.Click(
+                    Selectors.WA_SEND, timeoutMs = 10_000, optional = true, isSend = true, settleMs = 2_000, exact = true,
+                ),
                 // A send button still on screen afterwards means it was not sent.
-                Step.WaitGone(Selectors.WA_SEND, timeoutMs = 8_000, onTimeout = RunResult.NEEDS_MANUAL),
+                Step.WaitGone(Selectors.WA_SEND, timeoutMs = 8_000, onTimeout = RunResult.NEEDS_MANUAL, exact = true),
             ),
         )
     }

@@ -9,6 +9,9 @@ sealed interface Step {
      * (e.g. "Next") may be clicked up to twice to reach it. [isSend] marks the click that
      * publishes: in test mode the run stops right before it. [settleMs] is how long to wait
      * after this click before looking at the screen again (slow transitions need more).
+     * [exact]: only an exact label counts, never a longer one that starts the same way.
+     * [retries]: if the tap seems lost (this button is still there and the next step's button
+     * has not appeared after [AutomationEngine.RETRY_AFTER_MS]), tap it again, at most this often.
      */
     data class Click(
         val selectors: List<String>,
@@ -17,6 +20,8 @@ sealed interface Step {
         val isSend: Boolean = false,
         val via: List<String> = emptyList(),
         val settleMs: Long = AutomationEngine.SETTLE_MS,
+        val exact: Boolean = false,
+        val retries: Int = 0,
     ) : Step
 
     /**
@@ -28,6 +33,7 @@ sealed interface Step {
         val selectors: List<String>,
         val timeoutMs: Long,
         val onTimeout: RunResult = RunResult.SUCCESS,
+        val exact: Boolean = false,
     ) : Step
 }
 
@@ -65,10 +71,16 @@ class AutomationEngine(
     private var settleUntilMs: Long = Long.MIN_VALUE
     private var viaClicks = 0
     private var windowChanged = false
+    private var lastClickMs = Long.MIN_VALUE
+    private var retriesLeft = 0
 
-    /** The accessibility service reports that the target app opened a new screen. */
-    fun onWindowChanged() {
+    /**
+     * The accessibility service reports that the target app opened a new screen. Taps made
+     * while the screen is still sliding in can be lost, so wait for the animation first.
+     */
+    fun onWindowChanged(nowMs: Long) {
         windowChanged = true
+        settleUntilMs = maxOf(settleUntilMs, nowMs + WINDOW_SETTLE_MS)
     }
 
     fun tick(root: NodeView?, nowMs: Long): EngineAction {
@@ -82,7 +94,7 @@ class AutomationEngine(
         return when (val step = script.steps[stepIndex]) {
             is Step.Click -> click(step, root, nowMs)
             is Step.WaitGone -> {
-                val present = root?.let { NodeMatcher.find(it, step.selectors) } != null
+                val present = root?.let { NodeMatcher.find(it, step.selectors, step.exact) } != null
                 when {
                     !present -> EngineAction.Done(PublishResult(RunResult.SUCCESS))
                     nowMs - stepStartMs > step.timeoutMs -> EngineAction.Done(
@@ -96,15 +108,18 @@ class AutomationEngine(
     }
 
     private fun click(step: Step.Click, root: NodeView?, nowMs: Long): EngineAction {
-        val node = root?.let { NodeMatcher.find(it, step.selectors) }
+        val node = root?.let { NodeMatcher.find(it, step.selectors, step.exact) }
         if (node != null) {
             if (step.isSend && testMode) {
                 return EngineAction.Done(PublishResult(RunResult.SKIPPED_TEST, "test mode: stopped before the final tap"))
             }
             advance(nowMs)
             settleUntilMs = nowMs + step.settleMs
+            lastClickMs = nowMs
+            retriesLeft = step.retries
             return EngineAction.Click(node)
         }
+        retryPrevious(root, nowMs)?.let { return it }
         if (root != null && step.via.isNotEmpty() && viaClicks < MAX_VIA_CLICKS) {
             NodeMatcher.find(root, step.via)?.let { via ->
                 viaClicks++
@@ -122,6 +137,17 @@ class AutomationEngine(
         return EngineAction.Wait
     }
 
+    /** Taps the previous step's button again when its tap seems to have been lost. */
+    private fun retryPrevious(root: NodeView?, nowMs: Long): EngineAction? {
+        if (root == null || retriesLeft <= 0 || nowMs - lastClickMs < RETRY_AFTER_MS) return null
+        val prev = script.steps.getOrNull(stepIndex - 1) as? Step.Click ?: return null
+        val again = NodeMatcher.find(root, prev.selectors, prev.exact) ?: return null
+        retriesLeft--
+        lastClickMs = nowMs
+        settleUntilMs = nowMs + prev.settleMs
+        return EngineAction.Click(again)
+    }
+
     private fun advance(nowMs: Long) {
         stepIndex++
         stepStartMs = nowMs
@@ -131,6 +157,8 @@ class AutomationEngine(
     companion object {
         const val SETTLE_MS = 1_500L
         const val DEFAULT_TIMEOUT_MS = 90_000L
+        const val WINDOW_SETTLE_MS = 800L
+        const val RETRY_AFTER_MS = 2_500L
         private const val MAX_VIA_CLICKS = 2
         const val UNVERIFIED = "probably posted (could not verify)"
     }

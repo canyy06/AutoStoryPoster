@@ -120,7 +120,7 @@ class AutomationEngineTest {
     @Test
     fun whatsAppScript_stillOnSendScreen_needsManual() {
         val script = io.github.autostoryposter.share.WhatsAppStatusPublisher.script("com.whatsapp.w4b")
-        val engine = AutomationEngine(script, testMode = false, startMs = 0).apply { onWindowChanged() }
+        val engine = AutomationEngine(script, testMode = false, startMs = 0).apply { onWindowChanged(0) }
         val r = run(engine) { picker }
         assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
     }
@@ -133,8 +133,8 @@ class AutomationEngineTest {
         val feed = screen(button("Hikayen"))
         assertSame(EngineAction.Wait, e.tick(feed, 0))
         assertSame(EngineAction.Wait, e.tick(feed, 2_000))
-        e.onWindowChanged()
-        assertTrue(e.tick(feed, 2_100) is EngineAction.Click)
+        e.onWindowChanged(2_000)
+        assertTrue(e.tick(feed, 2_000 + AutomationEngine.WINDOW_SETTLE_MS) is EngineAction.Click)
     }
 
     @Test
@@ -150,6 +150,77 @@ class AutomationEngineTest {
         assertTrue(io.github.autostoryposter.share.WhatsAppStatusPublisher.script("x").requireNewWindow)
         assertTrue(io.github.autostoryposter.share.InstagramIntents.script(io.github.autostoryposter.share.InstagramIntents.Route.ADD_TO_STORY).requireNewWindow)
         assertTrue(io.github.autostoryposter.share.InstagramIntents.script(io.github.autostoryposter.share.InstagramIntents.Route.SEND_FALLBACK).requireNewWindow)
+    }
+
+    @Test
+    fun newWindow_waitsForAnimationBeforeFirstClick() {
+        val script = AutomationScript("p", listOf(Click(listOf("Durumum"), 10_000)), requireNewWindow = true)
+        val e = AutomationEngine(script, testMode = false, startMs = 0)
+        val list = screen(button("Durumum"))
+        e.onWindowChanged(1_000)
+        assertSame(EngineAction.Wait, e.tick(list, 1_100))
+        assertTrue(e.tick(list, 1_000 + AutomationEngine.WINDOW_SETTLE_MS) is EngineAction.Click)
+    }
+
+    @Test
+    fun exactClick_ignoresLongerLabel() {
+        // WhatsApp's share list is titled "Gönder…": it is not the send button.
+        val script = AutomationScript("p", listOf(Click(listOf("Gönder"), 2_000, exact = true)))
+        val r = run(AutomationEngine(script, testMode = false, startMs = 0)) { screen(button("Gönder…")) }
+        assertEquals(emptyList<String>(), r.clicks)
+        assertEquals(PublishResult(RunResult.NEEDS_MANUAL, "button not found: Gönder"), r.result)
+    }
+
+    @Test
+    fun exactWaitGone_ignoresLongerLabel() {
+        val script = AutomationScript(
+            "p", listOf(WaitGone(listOf("Gönder"), 8_000, onTimeout = RunResult.NEEDS_MANUAL, exact = true)),
+        )
+        val r = run(AutomationEngine(script, testMode = false, startMs = 0)) { screen(button("Gönder…")) }
+        assertEquals(PublishResult(RunResult.SUCCESS), r.result)
+    }
+
+    private val retryScript = AutomationScript(
+        "p",
+        listOf(Click(listOf("A"), 10_000, retries = 2), Click(listOf("B"), 10_000)),
+    )
+
+    @Test
+    fun missedTap_isRetriedWhenNothingHappens() {
+        // The first tap on A is lost; the second one opens B.
+        val r = run(AutomationEngine(retryScript, testMode = false, startMs = 0)) { t ->
+            if (t < 4_000) screen(button("A")) else screen(button("B"))
+        }
+        assertEquals(listOf("A", "A", "B"), r.clicks)
+        assertEquals(PublishResult(RunResult.SUCCESS), r.result)
+    }
+
+    @Test
+    fun noRetry_whenNextButtonAppears() {
+        val r = run(AutomationEngine(retryScript, testMode = false, startMs = 0)) { t ->
+            if (t < 1_500) screen(button("A")) else screen(button("A"), button("B"))
+        }
+        assertEquals(listOf("A", "B"), r.clicks)
+    }
+
+    @Test
+    fun retries_areLimited() {
+        val r = run(AutomationEngine(retryScript, testMode = false, startMs = 0)) { screen(button("A")) }
+        assertEquals(listOf("A", "A", "A"), r.clicks)
+        assertEquals(PublishResult(RunResult.NEEDS_MANUAL, "button not found: B"), r.result)
+    }
+
+    @Test
+    fun whatsAppScript_exactButtons_andRetriesMyStatus() {
+        val steps = io.github.autostoryposter.share.WhatsAppStatusPublisher.script("x").steps
+        val first = steps[0] as Click
+        assertTrue(first.exact && first.retries > 0)
+        steps.drop(1).forEach { step ->
+            when (step) {
+                is Click -> assertTrue(step.exact)
+                is WaitGone -> assertTrue(step.exact)
+            }
+        }
     }
 
     @Test
