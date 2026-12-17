@@ -23,14 +23,5 @@ class MediaTypesTest {
     }
 
     @Test
-    fun shareMime_allVideos() = assertEquals("video/*", MediaTypes.shareMime(listOf("a.mp4", "b.mp4")))
-
-    @Test
-    fun shareMime_allImages() = assertEquals("image/*", MediaTypes.shareMime(listOf("a.jpg", "b.png")))
-
-    @Test
-    fun shareMime_mixed() = assertEquals("*/*", MediaTypes.shareMime(listOf("a.jpg", "b.mp4")))
-
-    @Test
     fun photoNeverLongForWhatsApp() = assertFalse(VideoFiles.isLongForWhatsApp(0))
 }

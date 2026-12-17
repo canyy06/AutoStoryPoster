@@ -2,7 +2,6 @@ package io.github.autostoryposter.share
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import io.github.autostoryposter.automation.AutomationController
 import io.github.autostoryposter.automation.AutomationScript
 import io.github.autostoryposter.automation.Selectors
@@ -11,6 +10,7 @@ import io.github.autostoryposter.data.InstalledApps
 import io.github.autostoryposter.data.MediaTypes
 import io.github.autostoryposter.data.model.RunResult
 import io.github.autostoryposter.data.model.Target
+import kotlinx.coroutines.delay
 import java.io.File
 
 /**
@@ -34,27 +34,28 @@ class WhatsAppStatusPublisher(
         if (!AutomationController.isServiceEnabled(context)) {
             return PublishResult(RunResult.NEEDS_MANUAL, "accessibility service is off")
         }
-        val contentUris = videos.map(uris::uriFor)
-        val intent = buildIntent(contentUris, MediaTypes.shareMime(videos.map { it.name }))
-        return AutomationController.run(script(target.packageName), testMode, debugDir) {
-            context.startActivity(intent)
+        // One item per share: a multi-file share to status was not reliably posting every file.
+        return postSequentially(
+            videos.size,
+            pause = { bringAppToFront(context); delay(BETWEEN_ITEMS_MS) },
+        ) { i ->
+            val file = videos[i]
+            val uri = uris.uriFor(file)
+            val intent = Intent(Intent.ACTION_SEND)
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .setType(MediaTypes.mimeFor(file.name))
+                .setPackage(target.packageName)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            uris.grant(intent, listOf(uri), target.packageName)
+            AutomationController.run(script(target.packageName), testMode, debugDir) {
+                context.startActivity(intent)
+            }
         }
-    }
-
-    private fun buildIntent(contentUris: List<Uri>, mime: String): Intent {
-        val intent = if (contentUris.size == 1) {
-            Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, contentUris.first())
-        } else {
-            Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(contentUris))
-        }
-        intent.type = mime
-        intent.setPackage(target.packageName)
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        uris.grant(intent, contentUris, target.packageName)
-        return intent
     }
 
     companion object {
+        private const val BETWEEN_ITEMS_MS = 3_000L
+
         fun script(packageName: String) = AutomationScript(
             packageName = packageName,
             requireNewWindow = true,
