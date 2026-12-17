@@ -177,4 +177,5 @@
     <string name="welcome_permissions">Set up permissions</string>
     <string name="welcome_start">Start</string>
     <string name="media_photo">Photo</string>
+    <string name="share_running">Sharing…</string>
 </resources>

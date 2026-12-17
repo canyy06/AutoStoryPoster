@@ -29,8 +29,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.flow.StateFlow
 import java.io.File
 
 /**
@@ -55,8 +54,11 @@ class ShareService : Service() {
         val userPresent = intent?.action == ACTION_NOW
         scope.launch {
             try {
-                // One run at a time: a second request waits instead of fighting over the screen.
-                if (scheduleId > 0) runMutex.withLock { handle(scheduleId, userPresent) }
+                // One run at a time. Requests during a run are dropped, not queued: a queued
+                // request would post everything again after the current run.
+                if (scheduleId > 0 && !gate.runIfIdle { handle(scheduleId, userPresent) }) {
+                    Log.i(TAG, "A run is already in progress, request ignored")
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Run failed", e)
             } finally {
@@ -157,7 +159,10 @@ class ShareService : Service() {
         const val EXTRA_SCHEDULE_ID = "schedule_id"
         private const val BETWEEN_TARGETS_MS = 2_000L
         private const val WAKE_LOCK_MS = 10 * 60 * 1000L
-        private val runMutex = Mutex()
+        private val gate = RunGate()
+
+        /** True while a share run is going on (the Home screen disables "Share now"). */
+        val running: StateFlow<Boolean> = gate.running
 
         fun outcomeRes(result: RunResult): Int = when (result) {
             RunResult.SUCCESS -> R.string.outcome_success

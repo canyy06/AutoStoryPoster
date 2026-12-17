@@ -113,10 +113,11 @@ fun HomeScreen(onOpenPermissions: () -> Unit, onOpenSchedule: () -> Unit) {
         }
 
         val canShare = a != null && a.schedule.isRunnable(a.videos.size)
+        val running by ShareService.running.collectAsStateWithLifecycle()
         BigButton(
-            text = stringResource(R.string.share_now),
+            text = stringResource(if (running) R.string.share_running else R.string.share_now),
             icon = Icons.Filled.Send,
-            enabled = canShare,
+            enabled = canShare && !running,
             onClick = { a?.let { ShareService.startNow(context, it.schedule.id) } },
         )
         if (!canShare) Text(stringResource(R.string.share_now_disabled), style = MaterialTheme.typography.bodyMedium)
