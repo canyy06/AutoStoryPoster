@@ -42,6 +42,11 @@ class AutomationAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val task = AutomationController.active.value ?: return // idle: never act
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
+            event.packageName?.toString() == task.script.packageName
+        ) {
+            task.engine.onWindowChanged()
+        }
         tick(task)
     }
 

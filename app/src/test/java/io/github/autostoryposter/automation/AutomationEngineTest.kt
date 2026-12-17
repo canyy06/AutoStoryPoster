@@ -120,8 +120,36 @@ class AutomationEngineTest {
     @Test
     fun whatsAppScript_stillOnSendScreen_needsManual() {
         val script = io.github.autostoryposter.share.WhatsAppStatusPublisher.script("com.whatsapp.w4b")
-        val r = run(AutomationEngine(script, testMode = false, startMs = 0)) { picker }
+        val engine = AutomationEngine(script, testMode = false, startMs = 0).apply { onWindowChanged() }
+        val r = run(engine) { picker }
         assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
+    }
+
+    @Test
+    fun requireNewWindow_ignoresStaleScreenUntilWindowChanges() {
+        // Instagram feed left over from the previous video also shows "Hikayen" (the story tray).
+        val script = AutomationScript("p", listOf(Click(listOf("Hikayen"), 10_000)), requireNewWindow = true)
+        val e = AutomationEngine(script, testMode = false, startMs = 0)
+        val feed = screen(button("Hikayen"))
+        assertSame(EngineAction.Wait, e.tick(feed, 0))
+        assertSame(EngineAction.Wait, e.tick(feed, 2_000))
+        e.onWindowChanged()
+        assertTrue(e.tick(feed, 2_100) is EngineAction.Click)
+    }
+
+    @Test
+    fun requireNewWindow_neverChanges_needsManual() {
+        val script = AutomationScript("p", listOf(Click(listOf("A"), 10_000)), requireNewWindow = true)
+        val r = run(AutomationEngine(script, testMode = false, startMs = 0, totalTimeoutMs = 30_000)) { screen(button("A")) }
+        assertEquals(emptyList<String>(), r.clicks)
+        assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
+    }
+
+    @Test
+    fun realScripts_requireNewWindow() {
+        assertTrue(io.github.autostoryposter.share.WhatsAppStatusPublisher.script("x").requireNewWindow)
+        assertTrue(io.github.autostoryposter.share.InstagramIntents.script(io.github.autostoryposter.share.InstagramIntents.Route.ADD_TO_STORY).requireNewWindow)
+        assertTrue(io.github.autostoryposter.share.InstagramIntents.script(io.github.autostoryposter.share.InstagramIntents.Route.SEND_FALLBACK).requireNewWindow)
     }
 
     @Test

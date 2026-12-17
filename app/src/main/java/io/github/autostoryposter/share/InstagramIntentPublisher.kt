@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import io.github.autostoryposter.MainActivity
 import io.github.autostoryposter.automation.AutomationController
 import io.github.autostoryposter.automation.AutomationEngine
 import io.github.autostoryposter.automation.AutomationScript
@@ -37,6 +38,7 @@ object InstagramIntents {
 
     fun script(route: Route) = AutomationScript(
         packageName = Target.INSTAGRAM.packageName,
+        requireNewWindow = true,
         steps = when (route) {
             Route.SEND_FALLBACK -> listOf(Step.Click(Selectors.IG_STORY_TARGET, timeoutMs = 15_000)) + editorSteps
             else -> editorSteps
@@ -76,7 +78,11 @@ class InstagramIntentPublisher(
         }
         var unverified = false
         videos.forEachIndexed { i, file ->
-            if (i > 0) delay(BETWEEN_VIDEOS_MS)
+            if (i > 0) {
+                // Leave Instagram's feed so the next share screen opens as a fresh window.
+                bringAppToFront()
+                delay(BETWEEN_VIDEOS_MS)
+            }
             val uri = uris.uriFor(file)
             val mime = MediaTypes.mimeFor(file.name)
             val intent = if (route == InstagramIntents.Route.ADD_TO_STORY) addToStoryIntent(uri, mime) else sendIntent(uri, mime)
@@ -104,6 +110,17 @@ class InstagramIntentPublisher(
         putExtra(Intent.EXTRA_STREAM, uri)
         setPackage(target.packageName)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    private fun bringAppToFront() {
+        try {
+            context.startActivity(
+                Intent(context, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+            )
+        } catch (_: Exception) {
+            // Not fatal: the new-window gate still protects the next item.
+        }
     }
 
     private fun resolvable(intent: Intent): Boolean =

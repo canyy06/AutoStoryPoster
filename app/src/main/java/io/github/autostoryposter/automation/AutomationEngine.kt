@@ -31,7 +31,16 @@ sealed interface Step {
     ) : Step
 }
 
-data class AutomationScript(val packageName: String, val steps: List<Step>)
+/**
+ * [requireNewWindow]: act only after the target app opened a new screen since the task started.
+ * Without it, a screen left over from the previous item (e.g. Instagram's feed, whose story tray
+ * also says "Your story") would be clicked before the new share screen appears.
+ */
+data class AutomationScript(
+    val packageName: String,
+    val steps: List<Step>,
+    val requireNewWindow: Boolean = false,
+)
 
 sealed interface EngineAction {
     data object Wait : EngineAction
@@ -55,11 +64,18 @@ class AutomationEngine(
     private var stepStartMs = startMs
     private var settleUntilMs: Long = Long.MIN_VALUE
     private var viaClicks = 0
+    private var windowChanged = false
+
+    /** The accessibility service reports that the target app opened a new screen. */
+    fun onWindowChanged() {
+        windowChanged = true
+    }
 
     fun tick(root: NodeView?, nowMs: Long): EngineAction {
         if (nowMs - startMs > totalTimeoutMs) {
             return EngineAction.Done(PublishResult(RunResult.NEEDS_MANUAL, "timeout after ${totalTimeoutMs / 1000}s"))
         }
+        if (script.requireNewWindow && !windowChanged) return EngineAction.Wait
         if (nowMs < settleUntilMs) return EngineAction.Wait
         if (stepIndex >= script.steps.size) return EngineAction.Done(PublishResult(RunResult.SUCCESS))
 

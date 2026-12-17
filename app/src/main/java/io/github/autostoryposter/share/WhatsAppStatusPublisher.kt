@@ -57,6 +57,7 @@ class WhatsAppStatusPublisher(
     companion object {
         fun script(packageName: String) = AutomationScript(
             packageName = packageName,
+            requireNewWindow = true,
             steps = listOf(
                 Step.Click(Selectors.WA_MY_STATUS, timeoutMs = 20_000),
                 // The media editor can take a moment to open: wait longer before looking again,
