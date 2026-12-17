@@ -29,18 +29,28 @@ object InstagramIntents {
         else -> Route.MANUAL
     }
 
-    private val editorSteps = listOf(
-        Step.Click(Selectors.IG_YOUR_STORY, timeoutMs = 25_000, isSend = true, via = Selectors.IG_NEXT),
-        Step.WaitGone(Selectors.IG_YOUR_STORY, timeoutMs = 6_000),
-    )
-
+    /**
+     * Tap "Your story" (reaching it through the share chooser's "Story" and "Next" if they show up),
+     * then check that the editor closed. Instagram ignores a tap made while the media is still
+     * loading: if the editor is still open 5 s later, tap once more; if it still does not close,
+     * report "needs manual" instead of a success. Labels match exactly: "Hikaye" must not hit
+     * "Hikayen", and the feed's "Hikayeye ekle" must not count.
+     */
     fun script(route: Route) = AutomationScript(
         packageName = Target.INSTAGRAM.packageName,
         requireNewWindow = true,
-        steps = when (route) {
-            Route.SEND_FALLBACK -> listOf(Step.Click(Selectors.IG_STORY_TARGET, timeoutMs = 15_000)) + editorSteps
-            else -> editorSteps
-        },
+        steps = listOf(
+            Step.Click(
+                Selectors.IG_YOUR_STORY,
+                timeoutMs = 25_000,
+                isSend = true,
+                via = if (route == Route.SEND_FALLBACK) Selectors.IG_STORY_TARGET + Selectors.IG_NEXT else Selectors.IG_NEXT,
+                exact = true,
+                retries = 1,
+                retryAfterMs = 5_000,
+            ),
+            Step.WaitGone(Selectors.IG_EDITOR_OPEN, timeoutMs = 12_000, onTimeout = RunResult.NEEDS_MANUAL, exact = true),
+        ),
     )
 }
 

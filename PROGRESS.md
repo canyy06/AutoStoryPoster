@@ -32,7 +32,7 @@ All 85 unit tests pass, lint reports no errors; `assembleDebug` builds `app/buil
 ## Known issues / risks
 
 - Selectors (`automation/Selectors.kt`) are best guesses for current WhatsApp/Instagram TR+EN UIs. If a run says "needs manual sharing", follow README → "Updating the selectors".
-- Instagram success is usually logged as "probably posted (could not verify)": after posting, the feed still shows a "Your story" label, so the app cannot see the editor close for sure.
+- Instagram: success is checked by the story editor closing (its "Yakın Arkadaşlar"/"Close Friends" button disappears). A tap Instagram ignores is retried once after 5 s; if the editor stays open the run says "needs manual sharing". If a future Instagram version drops that button, the check passes without verifying.
 - WhatsApp: after the first Send the app waits 3 s for the media editor. If the editor opens slower than that, the editor's Send may be missed; the run then says "needs manual sharing" (never a false ✅). If no editor appears at all, the run waits up to 10 s before finishing.
 - If notification permission is off, "With notification" mode cannot tell you it is time to share (Home shows the red warning card).
 - The Instagram "Add to story" intent is started from a service, not an Activity; if Instagram refuses that on some versions, leave the Facebook App ID empty to use the plain-share fallback.

@@ -224,6 +224,94 @@ class AutomationEngineTest {
     }
 
     @Test
+    fun waitGone_retriesLostTap_afterStepRetryDelay() {
+        // The editor ("M") stays open after the first tap on A: tap A again after 5 s, not sooner.
+        val script = AutomationScript(
+            "p",
+            listOf(
+                Click(listOf("A"), 10_000, retries = 1, retryAfterMs = 5_000),
+                WaitGone(listOf("M"), 12_000, onTimeout = RunResult.NEEDS_MANUAL),
+            ),
+        )
+        val clickTimes = mutableListOf<Long>()
+        val e = AutomationEngine(script, testMode = false, startMs = 0)
+        var t = 0L
+        var result: PublishResult? = null
+        while (result == null && t < 60_000) {
+            val frame = if (t < 7_000) screen(button("A"), button("M")) else screen(button("A"))
+            when (val a = e.tick(frame, t)) {
+                is EngineAction.Click -> clickTimes += t
+                is EngineAction.Done -> result = a.result
+                EngineAction.Wait -> Unit
+            }
+            t += 100
+        }
+        assertEquals(listOf(0L, 5_000L), clickTimes)
+        assertEquals(PublishResult(RunResult.SUCCESS), result)
+    }
+
+    @Test
+    fun waitGone_editorNeverCloses_needsManual() {
+        val script = AutomationScript(
+            "p",
+            listOf(
+                Click(listOf("A"), 10_000, retries = 1, retryAfterMs = 5_000),
+                WaitGone(listOf("M"), 12_000, onTimeout = RunResult.NEEDS_MANUAL),
+            ),
+        )
+        val r = run(AutomationEngine(script, testMode = false, startMs = 0)) { screen(button("A"), button("M")) }
+        assertEquals(listOf("A", "A"), r.clicks)
+        assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
+    }
+
+    private val igScript = io.github.autostoryposter.share.InstagramIntents.script(
+        io.github.autostoryposter.share.InstagramIntents.Route.SEND_FALLBACK,
+    )
+    private val igEditor = screen(
+        button("Hikayen", desc = true), button("Yakın Arkadaşlar", desc = true), button("Şu Kişilerle Paylaş:", desc = true),
+    )
+    // After posting: the feed, whose story tray also says "Hikayen" and "Hikayeye ekle".
+    private val igFeed = screen(button("Hikayeye ekle", desc = true), button("Hikayen"))
+
+    private fun igEngine() = AutomationEngine(igScript, testMode = false, startMs = 0).apply { onWindowChanged(0) }
+
+    @Test
+    fun instagram_editorOpensDirectly_tapsYourStoryOnce() {
+        val r = run(igEngine()) { t -> if (t < 2_000) igEditor else igFeed }
+        assertEquals(listOf("Hikayen"), r.clicks)
+        assertEquals(PublishResult(RunResult.SUCCESS), r.result)
+    }
+
+    @Test
+    fun instagram_chooserFirst_picksStoryThenYourStory() {
+        val chooser = screen(button("Akış"), button("Hikaye"), button("Mesaj"))
+        val r = run(igEngine()) { t ->
+            when {
+                t < 2_000 -> chooser
+                t < 5_000 -> igEditor
+                else -> igFeed
+            }
+        }
+        assertEquals(listOf("Hikaye", "Hikayen"), r.clicks)
+        assertEquals(PublishResult(RunResult.SUCCESS), r.result)
+    }
+
+    @Test
+    fun instagram_tapIgnored_retriesThenReportsManual() {
+        // On the owner's phone Instagram sometimes ignored the tap: the editor stayed open.
+        val r = run(igEngine()) { igEditor }
+        assertEquals(listOf("Hikayen", "Hikayen"), r.clicks)
+        assertEquals(RunResult.NEEDS_MANUAL, r.result.result)
+    }
+
+    @Test
+    fun instagram_firstTapIgnored_secondPosts() {
+        val r = run(igEngine()) { t -> if (t < 7_000) igEditor else igFeed }
+        assertEquals(listOf("Hikayen", "Hikayen"), r.clicks)
+        assertEquals(PublishResult(RunResult.SUCCESS), r.result)
+    }
+
+    @Test
     fun noRoot_waits() {
         assertSame(EngineAction.Wait, AutomationEngine(waScript, testMode = false, startMs = 0).tick(null, 0))
     }

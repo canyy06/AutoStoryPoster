@@ -11,7 +11,8 @@ sealed interface Step {
      * after this click before looking at the screen again (slow transitions need more).
      * [exact]: only an exact label counts, never a longer one that starts the same way.
      * [retries]: if the tap seems lost (this button is still there and the next step's button
-     * has not appeared after [AutomationEngine.RETRY_AFTER_MS]), tap it again, at most this often.
+     * has not appeared, or the screen a following [Step.WaitGone] waits to close is still open,
+     * [retryAfterMs] after the tap), tap it again, at most this often.
      */
     data class Click(
         val selectors: List<String>,
@@ -22,6 +23,7 @@ sealed interface Step {
         val settleMs: Long = AutomationEngine.SETTLE_MS,
         val exact: Boolean = false,
         val retries: Int = 0,
+        val retryAfterMs: Long = AutomationEngine.RETRY_AFTER_MS,
     ) : Step
 
     /**
@@ -95,6 +97,7 @@ class AutomationEngine(
             is Step.Click -> click(step, root, nowMs)
             is Step.WaitGone -> {
                 val present = root?.let { NodeMatcher.find(it, step.selectors, step.exact) } != null
+                if (present) retryPrevious(root, nowMs)?.let { return it }
                 when {
                     !present -> EngineAction.Done(PublishResult(RunResult.SUCCESS))
                     nowMs - stepStartMs > step.timeoutMs -> EngineAction.Done(
@@ -121,7 +124,7 @@ class AutomationEngine(
         }
         retryPrevious(root, nowMs)?.let { return it }
         if (root != null && step.via.isNotEmpty() && viaClicks < MAX_VIA_CLICKS) {
-            NodeMatcher.find(root, step.via)?.let { via ->
+            NodeMatcher.find(root, step.via, step.exact)?.let { via ->
                 viaClicks++
                 settleUntilMs = nowMs + SETTLE_MS
                 return EngineAction.Click(via)
@@ -139,8 +142,9 @@ class AutomationEngine(
 
     /** Taps the previous step's button again when its tap seems to have been lost. */
     private fun retryPrevious(root: NodeView?, nowMs: Long): EngineAction? {
-        if (root == null || retriesLeft <= 0 || nowMs - lastClickMs < RETRY_AFTER_MS) return null
+        if (root == null || retriesLeft <= 0) return null
         val prev = script.steps.getOrNull(stepIndex - 1) as? Step.Click ?: return null
+        if (nowMs - lastClickMs < prev.retryAfterMs) return null
         val again = NodeMatcher.find(root, prev.selectors, prev.exact) ?: return null
         retriesLeft--
         lastClickMs = nowMs

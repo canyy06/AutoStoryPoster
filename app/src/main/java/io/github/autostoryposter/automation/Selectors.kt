@@ -18,6 +18,13 @@ object Selectors {
     /** Instagram story editor: the button that posts to your own story. */
     val IG_YOUR_STORY = listOf("Hikayen", "Hikayene ekle", "Hikâyen", "Your story", "Your stories", "Add to story")
 
+    /**
+     * Only on Instagram's story editor (its bottom bar), never on the feed. While one of these is
+     * on screen the story was not posted; the feed's story tray also says "Your story", so that
+     * label cannot tell whether the editor closed.
+     */
+    val IG_EDITOR_OPEN = listOf("Yakın Arkadaşlar", "Close Friends", "Close friends")
+
     /** Instagram intermediate buttons that lead to the "Your story" button. */
     val IG_NEXT = listOf("İleri", "Sonraki", "Next", "Paylaş", "Share")
 
